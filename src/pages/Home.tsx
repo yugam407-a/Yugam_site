@@ -11,467 +11,472 @@ import {
   Target,
   ShieldCheck,
   GraduationCap,
-  TrendingUp,
   CheckCircle2,
-  Users,
   Star,
   Zap,
   ChevronRight,
-  Code2,
-  BarChart3,
-  Flame,
-  Award
+  Award,
 } from 'lucide-react';
+import {
+  WarmReveal,
+  TextMaskReveal,
+  TiltCard,
+  MagneticWrap,
+  AnimatedCounter,
+  WARM_EASE,
+} from '../components/MotionPrimitives';
+import { WarmMarquee } from '../components/WarmMarquee';
+import { WarmProcessShowcase } from '../components/WarmProcessShowcase';
 
 export const Home: React.FC = () => {
+  const pillars = [
+    {
+      num: '1. Web Design & Development',
+      tag: 'ENGINEERING',
+      icon: Layers,
+      accent: '#D95D39',
+      softBg: '#FCEEE9',
+      desc: 'Fast, responsive, SEO-ready websites engineered to turn visitors into paying customers. Built with React & Next.js for conversion velocity.',
+      points: [
+        'Custom UI/UX with responsive editorial layouts',
+        'Sub-second speed with Google Core Web Vitals 95+',
+        'Seamless CRM, WhatsApp & payment integrations',
+      ],
+      cta: 'Explore Web Solutions',
+    },
+    {
+      num: '2. Content Creation & Shoots',
+      tag: 'PRODUCTION',
+      icon: Video,
+      accent: '#D97706',
+      softBg: '#FEF3C7',
+      desc: 'End-to-end scripting, on-location video shoots, and high-retention editing. Full 4K cinema gear brought straight to your store or office.',
+      points: [
+        'Hook-driven viral reel & short-form scripting',
+        '4K multi-camera setup, wireless audio & lighting',
+        'Motion captions, sound design & warm colour grade',
+      ],
+      cta: 'Explore Shoot Production',
+    },
+    {
+      num: '3. Instagram & Social Management',
+      tag: 'ORGANIC REACH',
+      icon: Instagram,
+      accent: '#B84322',
+      softBg: '#FCEEE9',
+      desc: 'Complete account handling—content calendars, reel publishing, community engagement, and organic brand authority that turns attention into trust.',
+      points: [
+        'Monthly 15–30 custom reels, carousels & stories',
+        'Daily community replies & DM lead funnels',
+        'Consistent brand voice & cohesive grid look',
+      ],
+      cta: 'Explore Social Handling',
+    },
+    {
+      num: '4. Performance Marketing',
+      tag: 'PAID SCALE',
+      icon: Target,
+      accent: '#4D7C0F',
+      softBg: '#ECFCCB',
+      desc: 'Data-backed Google & Meta campaigns built to lift ROAS and lower cost per lead. Ad copy, reel creatives, and landing pages stay tightly aligned.',
+      points: [
+        'High-intent Google Search, Shopping & YouTube Ads',
+        'Hyper-targeted Meta audience & retargeting funnels',
+        'Bi-weekly creative testing & live ROAS tracking',
+      ],
+      cta: 'Explore Paid Advertising',
+    },
+  ];
+
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] overflow-x-hidden selection:bg-indigo-600 selection:text-white">
-      
+    <div className="min-h-screen bg-[#FAF6F0] text-[#1C1917] overflow-x-hidden">
       {/* =========================================================================
-          HERO SECTION (Light Theme: Clean, High-Contrast & Sleek)
+          HERO SECTION
           ========================================================================= */}
-      <section className="relative pt-16 pb-20 md:pt-28 md:pb-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
-        {/* Soft background ambient gradient blooms */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-gradient-to-r from-indigo-500/10 via-amber-500/10 to-indigo-500/5 blur-[120px] rounded-full pointer-events-none" />
-        <div className="absolute top-10 right-10 w-72 h-72 bg-amber-500/5 blur-3xl pointer-events-none" />
+      <section className="relative pt-16 pb-24 md:pt-28 md:pb-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
+        {/* Sunlit Warm Ambient Orbs (compositor-only transforms) */}
+        <div
+          aria-hidden="true"
+          className="warm-orb warm-orb-slow absolute -top-12 left-1/2 -translate-x-1/2 w-[680px] h-[360px] bg-gradient-to-r from-[#D95D39]/18 via-[#F59E0B]/20 to-[#E07A5F]/12 blur-[110px] rounded-full pointer-events-none"
+        />
+        <div
+          aria-hidden="true"
+          className="warm-orb warm-orb-delayed absolute top-24 right-4 w-72 h-72 bg-[#F59E0B]/15 blur-[90px] rounded-full pointer-events-none"
+        />
 
         <div className="relative z-10 flex flex-col items-center text-center">
-          
           {/* Status Pill Badge */}
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: -14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-slate-200/90 text-xs text-slate-700 shadow-sm backdrop-blur-md mb-8 hover:border-indigo-300 transition-colors"
+            transition={{ duration: 0.55, ease: WARM_EASE }}
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFFDF9] border border-[#E7DFD3] text-xs text-[#57534E] shadow-warm-sm mb-8"
           >
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="font-mono text-[11px] font-bold tracking-wide text-indigo-700">YUGAM SIGNAL //</span>
-            <span className="text-slate-800 font-medium">Plan • Create • Grow</span>
+            <span className="w-2 h-2 rounded-full bg-[#4D7C0F]" />
+            <span className="font-mono text-[11px] font-bold tracking-wide text-[#D95D39]">
+              YUGAM STUDIO //
+            </span>
+            <span className="text-[#1C1917] font-medium">Plan • Create • Grow</span>
           </motion.div>
 
-          {/* Main Headline */}
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="font-heading font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight max-w-5xl text-slate-900 leading-[1.08]"
-          >
-            We Build, Shoot, and{' '}
+          {/* Kinetic Masked Main Headline */}
+          <h1 className="font-heading font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight max-w-5xl text-[#1C1917] leading-[1.08]">
+            <TextMaskReveal delay={0.08}>We Build, Shoot, and</TextMaskReveal>{' '}
             <span className="relative inline-block">
-              <span className="bg-gradient-to-r from-indigo-600 via-indigo-700 to-amber-600 bg-clip-text text-transparent">
-                Scale Your Business.
-              </span>
-              {/* Laser highlight bar underneath */}
-              <span className="absolute -bottom-2 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-indigo-500 to-transparent blur-[1px]" />
+              <TextMaskReveal delay={0.22}>
+                <span className="font-serif-editorial italic font-semibold bg-gradient-to-r from-[#D95D39] via-[#B84322] to-[#D97706] bg-clip-text text-transparent pr-1">
+                  Scale Your Business.
+                </span>
+              </TextMaskReveal>
+              {/* Self-drawing SVG warm brushstroke underline via GPU clip-path reveal */}
+              <motion.svg
+                viewBox="0 0 360 16"
+                fill="none"
+                className="absolute -bottom-2 left-0 w-full h-3 pointer-events-none"
+                aria-hidden="true"
+                initial={{ clipPath: 'inset(0 100% 0 0)', opacity: 0 }}
+                animate={{ clipPath: 'inset(0 0% 0 0)', opacity: 1 }}
+                transition={{ duration: 0.85, delay: 0.52, ease: WARM_EASE }}
+              >
+                <path
+                  d="M4 11 C 90 3, 250 3, 356 10"
+                  stroke="url(#warmUnderlineGrad)"
+                  strokeWidth="3.5"
+                  strokeLinecap="round"
+                />
+                <defs>
+                  <linearGradient id="warmUnderlineGrad" x1="0" y1="0" x2="360" y2="0" gradientUnits="userSpaceOnUse">
+                    <stop stopColor="#D95D39" />
+                    <stop offset="0.55" stopColor="#F59E0B" />
+                    <stop offset="1" stopColor="#B84322" />
+                  </linearGradient>
+                </defs>
+              </motion.svg>
             </span>
-          </motion.h1>
+          </h1>
 
           {/* Subheadline */}
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="mt-6 text-base sm:text-xl text-slate-600 max-w-3xl font-normal leading-relaxed"
+            transition={{ duration: 0.65, delay: 0.35, ease: WARM_EASE }}
+            className="mt-7 text-base sm:text-xl text-[#57534E] max-w-3xl font-normal leading-relaxed"
           >
-            From high-converting websites and viral reels to precision Google & Meta ad campaigns—Yugam turns ambitious brands into market leaders while building proprietary tech for tomorrow.
+            From warm, high-converting websites and viral cinema reels to precision Google & Meta ad campaigns—Yugam turns ambitious brands into market leaders while building proprietary tech for tomorrow.
           </motion.p>
 
-          {/* CTAs */}
+          {/* Magnetic CTAs */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.3 }}
+            transition={{ duration: 0.65, delay: 0.45, ease: WARM_EASE }}
             className="mt-10 flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto"
           >
-            <Link
-              to="/services"
-              className="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-indigo-600 via-indigo-700 to-indigo-800 hover:from-indigo-700 hover:to-indigo-900 text-white font-heading font-semibold text-sm tracking-wide shadow-lg shadow-indigo-600/25 hover:shadow-indigo-600/40 transition-all flex items-center justify-center gap-2 group active:scale-98"
-            >
-              <span>Explore Growth Packages</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </Link>
+            <MagneticWrap className="w-full sm:w-auto">
+              <Link
+                to="/services"
+                className="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-[#D95D39] to-[#B84322] hover:from-[#C2410C] hover:to-[#9A3412] text-white font-heading font-semibold text-sm tracking-wide shadow-warm-glow transition-all flex items-center justify-center gap-2 group"
+              >
+                <span>Explore Growth Packages</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </MagneticWrap>
 
-            <Link
-              to="/ventures"
-              className="w-full sm:w-auto px-8 py-4 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-amber-400 text-slate-800 hover:text-slate-900 font-heading font-medium text-sm transition-all flex items-center justify-center gap-2 shadow-sm group"
-            >
-              <Sparkles className="w-4 h-4 text-amber-500 group-hover:rotate-12 transition-transform" />
-              <span>Explore Upcoming Ventures</span>
-              <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-amber-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </Link>
+            <MagneticWrap className="w-full sm:w-auto">
+              <Link
+                to="/ventures"
+                className="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#FFFDF9] hover:bg-[#F3ECE1] border border-[#E7DFD3] hover:border-[#D97706] text-[#1C1917] font-heading font-medium text-sm transition-all flex items-center justify-center gap-2 shadow-warm-sm group"
+              >
+                <Sparkles className="w-4 h-4 text-[#D97706] group-hover:rotate-12 transition-transform" />
+                <span>Explore Upcoming Ventures</span>
+                <ArrowUpRight className="w-4 h-4 text-[#78716C] group-hover:text-[#D95D39] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </Link>
+            </MagneticWrap>
           </motion.div>
 
-          {/* Hero Live Metrics Card */}
+          {/* Animated Live Metrics Strip */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="mt-16 w-full max-w-4xl p-1 rounded-2xl bg-gradient-to-b from-slate-200 via-slate-100 to-transparent shadow-xl"
+            transition={{ duration: 0.75, delay: 0.55, ease: WARM_EASE }}
+            className="mt-16 w-full max-w-4xl rounded-3xl bg-[#FFFDF9] p-6 sm:p-8 border border-[#E7DFD3] shadow-warm-md"
           >
-            <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80">
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-left divide-y md:divide-y-0 md:divide-x divide-slate-100">
-                <div className="pt-3 md:pt-0">
-                  <div className="text-xs font-mono uppercase tracking-wider text-slate-500 mb-1">Portfolio Brands</div>
-                  <div className="text-2xl sm:text-3xl font-heading font-extrabold text-slate-900 flex items-baseline gap-1">
-                    50+ <span className="text-indigo-600 text-sm font-semibold">Scaled</span>
-                  </div>
-                  <div className="text-[11px] text-slate-500 mt-1">Retail, D2C, Tech & B2B</div>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-left divide-y md:divide-y-0 md:divide-x divide-[#EFE7DA]">
+              <div className="pt-3 md:pt-0">
+                <div className="text-xs font-mono uppercase tracking-wider text-[#78716C] mb-1">
+                  Portfolio Brands
                 </div>
+                <div className="text-2xl sm:text-3xl font-heading font-extrabold text-[#1C1917] flex items-baseline gap-1.5">
+                  <AnimatedCounter to={50} suffix="+" />
+                  <span className="text-[#D95D39] text-sm font-semibold">Scaled</span>
+                </div>
+                <div className="text-[11px] text-[#78716C] mt-1">Retail, D2C, Tech & B2B</div>
+              </div>
 
-                <div className="pt-3 md:pt-0 md:pl-6">
-                  <div className="text-xs font-mono uppercase tracking-wider text-slate-500 mb-1">Lead Growth</div>
-                  <div className="text-2xl sm:text-3xl font-heading font-extrabold text-amber-600 flex items-baseline gap-1">
-                    3.4x <span className="text-slate-700 text-sm font-semibold">Avg.</span>
-                  </div>
-                  <div className="text-[11px] text-slate-500 mt-1">Within first 60 days</div>
+              <div className="pt-3 md:pt-0 md:pl-6">
+                <div className="text-xs font-mono uppercase tracking-wider text-[#78716C] mb-1">
+                  Lead Growth
                 </div>
+                <div className="text-2xl sm:text-3xl font-heading font-extrabold text-[#D97706] flex items-baseline gap-1.5">
+                  <AnimatedCounter to={3.4} decimals={1} suffix="x" />
+                  <span className="text-[#57534E] text-sm font-semibold">Avg.</span>
+                </div>
+                <div className="text-[11px] text-[#78716C] mt-1">Within first 60 days</div>
+              </div>
 
-                <div className="pt-3 md:pt-0 md:pl-6">
-                  <div className="text-xs font-mono uppercase tracking-wider text-slate-500 mb-1">Production Rig</div>
-                  <div className="text-2xl sm:text-3xl font-heading font-extrabold text-slate-900 flex items-baseline gap-1">
-                    100% <span className="text-emerald-600 text-sm font-semibold">In-House</span>
-                  </div>
-                  <div className="text-[11px] text-slate-500 mt-1">Zero freelance lag</div>
+              <div className="pt-3 md:pt-0 md:pl-6">
+                <div className="text-xs font-mono uppercase tracking-wider text-[#78716C] mb-1">
+                  Production Rig
                 </div>
+                <div className="text-2xl sm:text-3xl font-heading font-extrabold text-[#1C1917] flex items-baseline gap-1.5">
+                  <AnimatedCounter to={100} suffix="%" />
+                  <span className="text-[#4D7C0F] text-sm font-semibold">In-House</span>
+                </div>
+                <div className="text-[11px] text-[#78716C] mt-1">Zero freelance lag</div>
+              </div>
 
-                <div className="pt-3 md:pt-0 md:pl-6">
-                  <div className="text-xs font-mono uppercase tracking-wider text-slate-500 mb-1">Client Rating</div>
-                  <div className="text-2xl sm:text-3xl font-heading font-extrabold text-slate-900 flex items-center gap-1.5">
-                    4.9 <Star className="w-5 h-5 fill-amber-400 text-amber-400" />
-                  </div>
-                  <div className="text-[11px] text-slate-500 mt-1">Based on 38+ verified reviews</div>
+              <div className="pt-3 md:pt-0 md:pl-6">
+                <div className="text-xs font-mono uppercase tracking-wider text-[#78716C] mb-1">
+                  Client Rating
                 </div>
+                <div className="text-2xl sm:text-3xl font-heading font-extrabold text-[#1C1917] flex items-center gap-1.5">
+                  <AnimatedCounter to={4.9} decimals={1} />
+                  <Star className="w-5 h-5 fill-[#F59E0B] text-[#F59E0B]" />
+                </div>
+                <div className="text-[11px] text-[#78716C] mt-1">38+ verified reviews</div>
               </div>
             </div>
           </motion.div>
-
         </div>
       </section>
 
+      {/* Kinetic Marquee with Pause Button */}
+      <WarmMarquee />
+
       {/* =========================================================================
-          CORE SERVICES BENTO GRID (The 4 Pillars of Yugam)
+          CORE SERVICES 3D TILT BENTO GRID
           ========================================================================= */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-mono font-semibold mb-3">
-              <Zap className="w-3.5 h-3.5 text-indigo-600" />
-              <span>THE 4-PILLAR REVENUE SYSTEM</span>
-            </div>
-            <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
-              Integrated Capabilities. No Fragmentation.
-            </h2>
-          </div>
-          <p className="mt-4 md:mt-0 text-slate-600 text-sm sm:text-base max-w-md">
-            Most agencies only do one thing well. We unite cutting-edge code, cinematic video shoots, social storytelling, and aggressive ad campaigns under one roof.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          
-          {/* Pillar 1: Web Design & Development */}
-          <div className="group relative rounded-2xl bg-white border border-slate-200/90 p-8 hover:border-indigo-300 transition-all duration-300 overflow-hidden shadow-sm hover:shadow-xl">
-            <div className="w-12 h-12 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600 mb-6 group-hover:scale-110 transition-transform">
-              <Layers className="w-6 h-6" />
-            </div>
-
-            <div className="flex items-center justify-between mb-2">
-              <h3 className="font-heading font-bold text-xl text-slate-900 group-hover:text-indigo-600 transition-colors">
-                1. Web Design & Development
-              </h3>
-              <span className="text-xs font-mono text-slate-400 font-semibold">ENGINEERING</span>
-            </div>
-
-            <p className="text-sm text-slate-600 leading-relaxed mb-6">
-              Fast, responsive, SEO-ready websites engineered to turn visitors into paying customers. Built with modern frameworks (React / Next.js) and optimized for high-speed conversion funnels.
-            </p>
-
-            <ul className="space-y-2.5 text-xs text-slate-700 font-medium mb-8">
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                <span>Custom UI/UX & Responsive Glassmorphic layouts</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                <span>Sub-second page speeds with Google Core Web Vitals score 95+</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                <span>Seamless CMS, CRM & payment gateway integrations</span>
-              </li>
-            </ul>
-
-            <Link
-              to="/services"
-              className="inline-flex items-center gap-2 text-xs font-heading font-semibold uppercase tracking-wider text-indigo-600 group-hover:text-indigo-700"
-            >
-              <span>Explore Web Solutions</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </div>
-
-          {/* Pillar 2: Content Creation & Shoots */}
-          <div className="group relative rounded-2xl bg-white border border-slate-200/90 p-8 hover:border-amber-300 transition-all duration-300 overflow-hidden shadow-sm hover:shadow-xl">
-            <div className="w-12 h-12 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-amber-600 mb-6 group-hover:scale-110 transition-transform">
-              <Video className="w-6 h-6" />
-            </div>
-
-            <div className="flex items-center justify-between mb-2">
-              <h3 className="font-heading font-bold text-xl text-slate-900 group-hover:text-amber-600 transition-colors">
-                2. Content Creation & Shoots
-              </h3>
-              <span className="text-xs font-mono text-slate-400 font-semibold">PRODUCTION</span>
-            </div>
-
-            <p className="text-sm text-slate-600 leading-relaxed mb-6">
-              End-to-end scripting, on-location video shoots, and high-retention editing tailored for modern algorithms. We bring full cinema gear directly to your office, store, or warehouse in Delhi NCR.
-            </p>
-
-            <ul className="space-y-2.5 text-xs text-slate-700 font-medium mb-8">
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-amber-500 shrink-0" />
-                <span>Hook-driven viral reel and short-form scripting</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-amber-500 shrink-0" />
-                <span>Professional 4K multi-camera setup, wireless audio & cinema lighting</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-amber-500 shrink-0" />
-                <span>Fast post-production: motion captions, sound design, colour grading</span>
-              </li>
-            </ul>
-
-            <Link
-              to="/services"
-              className="inline-flex items-center gap-2 text-xs font-heading font-semibold uppercase tracking-wider text-amber-600 group-hover:text-amber-700"
-            >
-              <span>Explore Shoot Production</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </div>
-
-          {/* Pillar 3: Instagram & Social Management */}
-          <div className="group relative rounded-2xl bg-white border border-slate-200/90 p-8 hover:border-pink-300 transition-all duration-300 overflow-hidden shadow-sm hover:shadow-xl">
-            <div className="w-12 h-12 rounded-xl bg-pink-50 border border-pink-100 flex items-center justify-center text-pink-600 mb-6 group-hover:scale-110 transition-transform">
-              <Instagram className="w-6 h-6" />
-            </div>
-
-            <div className="flex items-center justify-between mb-2">
-              <h3 className="font-heading font-bold text-xl text-slate-900 group-hover:text-pink-600 transition-colors">
-                3. Instagram & Social Management
-              </h3>
-              <span className="text-xs font-mono text-slate-400 font-semibold">ORGANIC REACH</span>
-            </div>
-
-            <p className="text-sm text-slate-600 leading-relaxed mb-6">
-              Complete account handling—content calendars, reel publishing, community engagement, and organic brand authority. We transform sleepy feeds into high-converting revenue magnets.
-            </p>
-
-            <ul className="space-y-2.5 text-xs text-slate-700 font-medium mb-8">
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-pink-500 shrink-0" />
-                <span>Monthly 15-30 custom reels, carousels, and stories</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-pink-500 shrink-0" />
-                <span>Daily community management, comment replies & DM funnels</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-pink-500 shrink-0" />
-                <span>Consistent brand voice and aesthetic grid layout</span>
-              </li>
-            </ul>
-
-            <Link
-              to="/services"
-              className="inline-flex items-center gap-2 text-xs font-heading font-semibold uppercase tracking-wider text-pink-600 group-hover:text-pink-700"
-            >
-              <span>Explore Social Handling</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </div>
-
-          {/* Pillar 4: Performance Marketing (Google & Meta Ads) */}
-          <div className="group relative rounded-2xl bg-white border border-slate-200/90 p-8 hover:border-emerald-300 transition-all duration-300 overflow-hidden shadow-sm hover:shadow-xl">
-            <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 mb-6 group-hover:scale-110 transition-transform">
-              <Target className="w-6 h-6" />
-            </div>
-
-            <div className="flex items-center justify-between mb-2">
-              <h3 className="font-heading font-bold text-xl text-slate-900 group-hover:text-emerald-600 transition-colors">
-                4. Performance Marketing (Google & Meta Ads)
-              </h3>
-              <span className="text-xs font-mono text-slate-400 font-semibold">PAID SCALE</span>
-            </div>
-
-            <p className="text-sm text-slate-600 leading-relaxed mb-6">
-              Data-backed paid acquisition campaigns designed to maximize ROAS and lower cost per lead. We align the ad copy, the video creative, and the landing page for razor-sharp conversion efficiency.
-            </p>
-
-            <ul className="space-y-2.5 text-xs text-slate-700 font-medium mb-8">
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                <span>High-intent Google Search, Shopping, and YouTube Ads</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                <span>Meta (Facebook & Instagram) hyper-targeted audience funnels</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                <span>Bi-weekly A/B creative testing and real-time ROAS dashboard</span>
-              </li>
-            </ul>
-
-            <Link
-              to="/services"
-              className="inline-flex items-center gap-2 text-xs font-heading font-semibold uppercase tracking-wider text-emerald-600 group-hover:text-emerald-700"
-            >
-              <span>Explore Paid Advertising</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </div>
-
-        </div>
-      </section>
-
-      {/* =========================================================================
-          YUGAM INNOVATION LAB SPOTLIGHT BANNER (Ventures Teaser)
-          ========================================================================= */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="relative rounded-3xl bg-gradient-to-br from-indigo-50/80 via-white to-amber-50/70 border border-slate-200/90 p-8 sm:p-12 lg:p-16 overflow-hidden shadow-lg">
-          
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            
-            <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-xs font-mono font-semibold">
-                <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-                <span>YUGAM INNOVATION LAB // PROPRIETARY VENTURES</span>
+        <WarmReveal>
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FCEEE9] border border-[#F5CBBF] text-[#B84322] text-xs font-mono font-semibold mb-3">
+                <Zap className="w-3.5 h-3.5 text-[#D95D39]" />
+                <span>THE 4-PILLAR REVENUE SYSTEM</span>
               </div>
-
-              <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight leading-tight">
-                We Don't Just Scale Other Brands.{' '}
-                <span className="bg-gradient-to-r from-amber-600 to-indigo-600 bg-clip-text text-transparent">
-                  We Build Our Own.
+              <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#1C1917] tracking-tight">
+                Integrated Capabilities.{' '}
+                <span className="font-serif-editorial italic font-semibold text-[#D95D39]">
+                  Zero Silos.
                 </span>
               </h2>
-
-              <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-                Yugam operates as both a powerhouse agency and a digital product incubator. Explore our proprietary technology platforms currently under development:
-              </p>
-
-              {/* Mini cards for the 2 ventures */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-xs hover:border-amber-300 transition-colors">
-                  <div className="flex items-center gap-2 text-slate-900 font-heading font-bold text-sm mb-1">
-                    <ShieldCheck className="w-4 h-4 text-amber-600" />
-                    <span>Gatbandhan AI</span>
-                  </div>
-                  <p className="text-xs text-slate-500">
-                    100% secure, multi-layer verified matchmaking platform eliminating fake profiles.
-                  </p>
-                </div>
-
-                <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-xs hover:border-indigo-300 transition-colors">
-                  <div className="flex items-center gap-2 text-slate-900 font-heading font-bold text-sm mb-1">
-                    <GraduationCap className="w-4 h-4 text-indigo-600" />
-                    <span>Middle Bencher</span>
-                  </div>
-                  <p className="text-xs text-slate-500">
-                    Project-first skill building bridging degrees with real tech and marketing careers.
-                  </p>
-                </div>
-              </div>
             </div>
-
-            <div className="lg:col-span-5 flex flex-col items-center lg:items-end justify-center">
-              <div className="text-center lg:text-right space-y-4">
-                <div className="text-xs font-mono text-slate-500 uppercase tracking-widest font-semibold">
-                  Early Access & Investment Waitlist
-                </div>
-                <div className="text-3xl font-heading font-bold text-slate-900">
-                  Launching Q2 2026
-                </div>
-                <Link
-                  to="/ventures"
-                  className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-heading font-bold text-xs uppercase tracking-wider shadow-md shadow-amber-500/20 transition-all active:scale-95"
-                >
-                  <span>Explore Innovation Lab</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-
+            <p className="mt-4 md:mt-0 text-[#57534E] text-sm sm:text-base max-w-md">
+              We unite bespoke web engineering, cinema shoots, social craft, and paid acquisition under one sunlit roof.
+            </p>
           </div>
+        </WarmReveal>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {pillars.map((pillar, idx) => {
+            const Icon = pillar.icon;
+            return (
+              <WarmReveal key={pillar.num} delay={idx * 0.08}>
+                <TiltCard className="h-full rounded-3xl bg-[#FFFDF9] border border-[#E7DFD3] hover:border-[#D95D39]/50 p-8 shadow-warm-sm hover:shadow-warm-md transition-colors flex flex-col justify-between">
+                  <div>
+                    <div
+                      className="w-12 h-12 rounded-2xl flex items-center justify-center mb-6"
+                      style={{ backgroundColor: pillar.softBg, color: pillar.accent }}
+                    >
+                      <Icon className="w-6 h-6" />
+                    </div>
+
+                    <div className="flex items-center justify-between mb-2 gap-2">
+                      <h3 className="font-heading font-bold text-xl text-[#1C1917]">
+                        {pillar.num}
+                      </h3>
+                      <span className="text-[11px] font-mono text-[#78716C] font-semibold">
+                        {pillar.tag}
+                      </span>
+                    </div>
+
+                    <p className="text-sm text-[#57534E] leading-relaxed mb-6">{pillar.desc}</p>
+
+                    <ul className="space-y-2.5 text-xs text-[#1C1917] font-medium mb-8">
+                      {pillar.points.map((pt) => (
+                        <li key={pt} className="flex items-center gap-2">
+                          <CheckCircle2
+                            className="w-4 h-4 shrink-0"
+                            style={{ color: pillar.accent }}
+                          />
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <Link
+                    to="/services"
+                    className="inline-flex items-center gap-2 text-xs font-heading font-bold uppercase tracking-wider group"
+                    style={{ color: pillar.accent }}
+                  >
+                    <span>{pillar.cta}</span>
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                  </Link>
+                </TiltCard>
+              </WarmReveal>
+            );
+          })}
         </div>
       </section>
 
+      {/* Interactive 4-Phase Process Playbook */}
+      <WarmProcessShowcase />
+
       {/* =========================================================================
-          SOCIAL PROOF & OUTCOMES STRIP
+          YUGAM INNOVATION LAB BANNER
+          ========================================================================= */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <WarmReveal>
+          <div className="relative rounded-3xl bg-gradient-to-br from-[#FEF3C7]/60 via-[#FFFDF9] to-[#FCEEE9]/70 border border-[#E7DFD3] p-8 sm:p-12 lg:p-16 overflow-hidden shadow-warm-md">
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-7 space-y-5">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FEF3C7] border border-[#FCD34D] text-[#92400E] text-xs font-mono font-semibold">
+                  <Sparkles className="w-3.5 h-3.5 text-[#D97706]" />
+                  <span>YUGAM INNOVATION LAB // VENTURE STUDIO</span>
+                </div>
+
+                <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#1C1917] tracking-tight leading-tight">
+                  We Don't Just Scale Other Brands.{' '}
+                  <span className="font-serif-editorial italic font-semibold bg-gradient-to-r from-[#D95D39] to-[#D97706] bg-clip-text text-transparent">
+                    We Build Our Own.
+                  </span>
+                </h2>
+
+                <p className="text-[#57534E] text-sm sm:text-base leading-relaxed">
+                  Yugam operates as both a creative growth studio and a product incubator. Explore the proprietary platforms in active development:
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                  <motion.div
+                    whileHover={{ y: -3 }}
+                    className="p-4 rounded-2xl bg-[#FFFDF9] border border-[#E7DFD3] shadow-xs"
+                  >
+                    <div className="flex items-center gap-2 text-[#1C1917] font-heading font-bold text-sm mb-1">
+                      <ShieldCheck className="w-4 h-4 text-[#D97706]" />
+                      <span>Gatbandhan AI</span>
+                    </div>
+                    <p className="text-xs text-[#57534E]">
+                      100% secure, multi-layer verified matchmaking eliminating fake profiles.
+                    </p>
+                  </motion.div>
+
+                  <motion.div
+                    whileHover={{ y: -3 }}
+                    className="p-4 rounded-2xl bg-[#FFFDF9] border border-[#E7DFD3] shadow-xs"
+                  >
+                    <div className="flex items-center gap-2 text-[#1C1917] font-heading font-bold text-sm mb-1">
+                      <GraduationCap className="w-4 h-4 text-[#D95D39]" />
+                      <span>Middle Bencher</span>
+                    </div>
+                    <p className="text-xs text-[#57534E]">
+                      Project-first skill training bridging degrees with real tech & growth careers.
+                    </p>
+                  </motion.div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 flex flex-col items-center lg:items-end justify-center">
+                <div className="text-center lg:text-right space-y-4">
+                  <div className="text-xs font-mono text-[#78716C] uppercase tracking-widest font-semibold">
+                    Early Access & Waitlist
+                  </div>
+                  <div className="text-3xl font-heading font-bold text-[#1C1917]">
+                    Launching Q2 2026
+                  </div>
+                  <MagneticWrap>
+                    <Link
+                      to="/ventures"
+                      className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#D97706] to-[#B45309] hover:from-[#B45309] hover:to-[#92400E] text-white font-heading font-bold text-xs uppercase tracking-wider shadow-md transition-all"
+                    >
+                      <span>Explore Innovation Lab</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </MagneticWrap>
+                </div>
+              </div>
+            </div>
+          </div>
+        </WarmReveal>
+      </section>
+
+      {/* =========================================================================
+          SOCIAL PROOF & OUTCOMES
           ========================================================================= */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-mono font-semibold mb-3">
-            <Award className="w-3.5 h-3.5 text-emerald-600" />
-            <span>MEASURABLE OUTCOMES</span>
+        <WarmReveal>
+          <div className="text-center max-w-3xl mx-auto mb-14">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ECFCCB] border border-[#BEF264] text-[#3F6212] text-xs font-mono font-semibold mb-3">
+              <Award className="w-3.5 h-3.5 text-[#4D7C0F]" />
+              <span>MEASURABLE OUTCOMES</span>
+            </div>
+            <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#1C1917] tracking-tight">
+              Real Revenue. Zero Fluff.
+            </h2>
+            <p className="mt-3 text-[#57534E] text-sm sm:text-base">
+              See how ambitious brands pair warm creative craft with disciplined conversion engineering.
+            </p>
           </div>
-          <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
-            Real Revenue. Zero Fluff.
-          </h2>
-          <p className="mt-3 text-slate-600 text-sm sm:text-base">
-            See how high-growth businesses leverage our integrated execution model to dominate their respective markets.
-          </p>
-        </div>
+        </WarmReveal>
 
-        {/* 2 Mini Featured Previews from Case Studies */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-          
-          <div className="p-8 rounded-2xl bg-white border border-slate-200/90 shadow-sm relative overflow-hidden">
-            <div className="flex items-center justify-between mb-4">
-              <span className="text-xs font-mono px-2.5 py-1 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 font-semibold">
-                RETAIL & LIFESTYLE
-              </span>
-              <span className="text-emerald-600 font-heading font-bold text-sm">+340% Inquiries</span>
-            </div>
-            <h3 className="font-heading font-bold text-lg text-slate-900 mb-2">
-              Urban Luxe Furnishings (Delhi NCR)
-            </h3>
-            <p className="text-xs text-slate-600 leading-relaxed mb-4">
-              Replaced slow static WordPress website with a high-speed React storefront + conducted 2 studio shoots generating 16 localized Instagram reels. Backed by hyper-local Meta Ads targeting affluent homeowners.
-            </p>
-            <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-              <span>Timeframe: 60 Days</span>
-              <span className="text-slate-900 font-semibold">Outcome: 3.4x monthly qualified walk-in leads</span>
-            </div>
-          </div>
+          <WarmReveal delay={0.05}>
+            <TiltCard className="h-full p-8 rounded-3xl bg-[#FFFDF9] border border-[#E7DFD3] shadow-warm-sm">
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-xs font-mono px-2.5 py-1 rounded bg-[#FCEEE9] text-[#B84322] border border-[#F5CBBF] font-semibold">
+                  RETAIL & LIFESTYLE
+                </span>
+                <span className="text-[#4D7C0F] font-heading font-bold text-sm">+340% Inquiries</span>
+              </div>
+              <h3 className="font-heading font-bold text-lg text-[#1C1917] mb-2">
+                Urban Luxe Furnishings (Delhi NCR)
+              </h3>
+              <p className="text-xs text-[#57534E] leading-relaxed mb-4">
+                Replaced a sluggish WordPress site with a React storefront + 2 studio shoots generating 16 localized reels, backed by hyper-local Meta Ads.
+              </p>
+              <div className="pt-4 border-t border-[#EFE7DA] flex items-center justify-between text-xs text-[#78716C]">
+                <span>Timeframe: 60 Days</span>
+                <span className="text-[#1C1917] font-semibold">3.4x qualified walk-in leads</span>
+              </div>
+            </TiltCard>
+          </WarmReveal>
 
-          <div className="p-8 rounded-2xl bg-white border border-slate-200/90 shadow-sm relative overflow-hidden">
-            <div className="flex items-center justify-between mb-4">
-              <span className="text-xs font-mono px-2.5 py-1 rounded bg-amber-50 text-amber-800 border border-amber-200 font-semibold">
-                B2B PROFESSIONAL SERVICES
-              </span>
-              <span className="text-amber-600 font-heading font-bold text-sm">-42% Cost Per Lead</span>
-            </div>
-            <h3 className="font-heading font-bold text-lg text-slate-900 mb-2">
-              Apex Corporate Legal Advisors
-            </h3>
-            <p className="text-xs text-slate-600 leading-relaxed mb-4">
-              Restructured legacy Google Search campaigns, eliminated 60% negative keyword waste, and deployed a high-trust conversion landing page with video partner credentials.
-            </p>
-            <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-              <span>Timeframe: 45 Days</span>
-              <span className="text-slate-900 font-semibold">Outcome: High-intent retained inquiries doubled</span>
-            </div>
-          </div>
-
+          <WarmReveal delay={0.12}>
+            <TiltCard className="h-full p-8 rounded-3xl bg-[#FFFDF9] border border-[#E7DFD3] shadow-warm-sm">
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-xs font-mono px-2.5 py-1 rounded bg-[#FEF3C7] text-[#92400E] border border-[#FCD34D] font-semibold">
+                  B2B PROFESSIONAL SERVICES
+                </span>
+                <span className="text-[#D95D39] font-heading font-bold text-sm">-42% Cost Per Lead</span>
+              </div>
+              <h3 className="font-heading font-bold text-lg text-[#1C1917] mb-2">
+                Apex Corporate Legal Advisors
+              </h3>
+              <p className="text-xs text-[#57534E] leading-relaxed mb-4">
+                Restructured legacy Google Search campaigns, eliminated 60% irrelevant clicks, and launched a trust-focused partner landing page.
+              </p>
+              <div className="pt-4 border-t border-[#EFE7DA] flex items-center justify-between text-xs text-[#78716C]">
+                <span>Timeframe: 45 Days</span>
+                <span className="text-[#1C1917] font-semibold">Retained inquiries doubled</span>
+              </div>
+            </TiltCard>
+          </WarmReveal>
         </div>
 
-        {/* View All Reviews Button */}
         <div className="text-center">
           <Link
             to="/reviews"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 font-heading font-semibold text-xs tracking-wider uppercase transition-colors shadow-xs"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#FFFDF9] hover:bg-[#F3ECE1] border border-[#E7DFD3] text-[#1C1917] font-heading font-semibold text-xs tracking-wider uppercase transition-colors shadow-xs"
           >
             <span>Read All Client Reviews & Case Studies</span>
             <ChevronRight className="w-4 h-4" />
@@ -480,36 +485,52 @@ export const Home: React.FC = () => {
       </section>
 
       {/* =========================================================================
-          FINAL BOTTOM CTA BANNER (Rich Indigo grounding card)
+          FINAL WARM ESPRESSO CTA BANNER
           ========================================================================= */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="relative rounded-3xl bg-gradient-to-r from-indigo-900 via-indigo-800 to-indigo-950 text-white p-10 sm:p-14 text-center overflow-hidden shadow-2xl">
-          <div className="relative z-10 max-w-3xl mx-auto space-y-6">
-            <h2 className="font-heading font-extrabold text-3xl sm:text-5xl text-white tracking-tight">
-              Ready to Usher in Your Next Era of Growth?
-            </h2>
-            <p className="text-indigo-100 text-sm sm:text-base leading-relaxed">
-              Schedule a 30-minute discovery consultation with Yugam's growth partners. We'll audit your current digital footprint and propose an integrated roadmap tailored to your margins.
-            </p>
-            <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link
-                to="/contact"
-                className="w-full sm:w-auto px-8 py-4 rounded-xl bg-white hover:bg-slate-100 text-indigo-900 font-heading font-bold text-xs uppercase tracking-wider shadow-lg transition-all flex items-center justify-center gap-2"
-              >
-                <span>Book a Growth Call</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                to="/services"
-                className="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-heading font-medium text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2"
-              >
-                <span>View Retainer Tiers</span>
-              </Link>
+        <WarmReveal>
+          <div className="relative rounded-3xl bg-gradient-to-br from-[#29201B] via-[#1C1917] to-[#3A2218] text-[#FAF6F0] p-10 sm:p-14 text-center overflow-hidden shadow-warm-md">
+            <div
+              aria-hidden="true"
+              className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#D95D39]/25 blur-[90px] pointer-events-none"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-[#F59E0B]/20 blur-[90px] pointer-events-none"
+            />
+
+            <div className="relative z-10 max-w-3xl mx-auto space-y-6">
+              <h2 className="font-heading font-extrabold text-3xl sm:text-5xl text-white tracking-tight">
+                Ready to Usher in Your{' '}
+                <span className="font-serif-editorial italic font-semibold text-[#F59E0B]">
+                  Next Era
+                </span>{' '}
+                of Growth?
+              </h2>
+              <p className="text-[#E7DFD3] text-sm sm:text-base leading-relaxed">
+                Book a 30-minute discovery call with Yugam's growth partners. We'll audit your digital footprint and map out an integrated roadmap tailored to your margins.
+              </p>
+              <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <MagneticWrap className="w-full sm:w-auto">
+                  <Link
+                    to="/contact"
+                    className="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-[#D95D39] to-[#F59E0B] hover:opacity-95 text-white font-heading font-bold text-xs uppercase tracking-wider shadow-lg transition-all flex items-center justify-center gap-2"
+                  >
+                    <span>Book a Growth Call</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </MagneticWrap>
+                <Link
+                  to="/services"
+                  className="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-heading font-medium text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2"
+                >
+                  <span>View Retainer Tiers</span>
+                </Link>
+              </div>
             </div>
           </div>
-        </div>
+        </WarmReveal>
       </section>
-
     </div>
   );
 };

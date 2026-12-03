@@ -8,9 +8,9 @@
   }
 
   body {
-    background-color: #F8FAFC;
-    color: #0F172A;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #FAF6F0;
+    color: #1C1917;
+    font-family: 'Inter', system-ui, sans-serif;
     letter-spacing: -0.012em;
   }
 
@@ -19,44 +19,99 @@
     letter-spacing: -0.025em;
   }
 
+  .font-serif-editorial {
+    font-family: 'Fraunces', Georgia, serif;
+  }
+
   .font-mono {
     font-family: 'JetBrains Mono', monospace;
   }
 }
 
-/* Glassmorphism for Light Theme */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(226, 232, 240, 0.85);
-  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+/* Warm Glassmorphism */
+.warm-glass {
+  background: rgba(255, 253, 249, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(231, 223, 211, 0.9);
+  box-shadow: 0 2px 16px -4px rgba(28, 25, 23, 0.05);
 }
 
-.glass-nav {
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(226, 232, 240, 0.85);
-  box-shadow: 0 1px 4px 0 rgba(15, 23, 42, 0.04);
+.warm-card {
+  background: #FFFDF9;
+  border: 1px solid #E7DFD3;
+  box-shadow: 0 4px 20px -4px rgba(28, 25, 23, 0.05);
 }
 
-/* Custom Scrollbar for Light Theme */
+/* Subtle paper grain texture using pure SVG data URI (compositor-safe, pointer-events none) */
+.warm-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+/* Marquee GPU animation (respects reduced motion & pause state) */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track.is-playing {
+    animation: marquee-scroll 34s linear infinite;
+  }
+  .marquee-track.is-playing:hover {
+    animation-play-state: paused;
+  }
+}
+
+/* Warm ambient float (GPU transform only) */
+@keyframes warm-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.04);
+  }
+}
+
+.warm-orb {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .warm-orb-slow {
+    animation: warm-float 14s ease-in-out infinite;
+  }
+  .warm-orb-delayed {
+    animation: warm-float 18s ease-in-out -6s infinite reverse;
+  }
+}
+
+/* Scroll-linked hairline progress bar */
+.scroll-progress-bar {
+  transform-origin: left center;
+}
+
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #F8FAFC;
+  background: #FAF6F0;
 }
 ::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
-  border-radius: 3px;
+  background: #D6CBB9;
+  border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94A3B8;
-}
-
-/* Atmospheric Gradients */
-.bg-mesh-radial {
-  background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.08) 0%, rgba(245, 158, 11, 0.04) 35%, transparent 70%);
+  background: #B8A994;
 }

@@ -4,44 +4,44 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
-  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        obsidian: {
-          DEFAULT: '#0B0D12',
-          card: '#131722',
-          elevated: '#1A2030',
-          border: 'rgba(255, 255, 255, 0.08)',
+        alabaster: '#FAF6F0',
+        ivory: '#FFFDF9',
+        sand: '#F3ECE1',
+        parchment: '#E7DFD3',
+        espresso: '#1C1917',
+        stone: {
+          warm: '#57534E',
         },
-        surface: {
-          DEFAULT: '#131722',
-          light: '#1A2030',
-          border: 'rgba(255, 255, 255, 0.08)',
+        terracotta: {
+          DEFAULT: '#D95D39',
+          deep: '#B84322',
+          soft: '#FCEEE9',
         },
-        indigo: {
-          electric: '#6366F1',
-          glow: 'rgba(99, 102, 241, 0.35)',
+        amberwarm: {
+          DEFAULT: '#D97706',
+          gold: '#F59E0B',
+          soft: '#FEF3C7',
         },
-        amber: {
-          vibrant: '#F59E0B',
-          glow: 'rgba(245, 158, 11, 0.35)',
+        olive: {
+          DEFAULT: '#4D7C0F',
+          soft: '#ECFCCB',
         },
-        slate: {
-          offwhite: '#F8FAFC',
-        }
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
         heading: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+        serif: ['Fraunces', 'Georgia', 'serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
       },
       boxShadow: {
-        'indigo-glow': '0 0 35px -5px rgba(99, 102, 241, 0.35)',
-        'amber-glow': '0 0 35px -5px rgba(245, 158, 11, 0.35)',
-        'card': '0 10px 30px -10px rgba(0, 0, 0, 0.5)',
-      }
+        'warm-sm': '0 4px 20px -4px rgba(28, 25, 23, 0.06)',
+        'warm-md': '0 14px 36px -10px rgba(184, 67, 34, 0.12), 0 4px 16px -4px rgba(28, 25, 23, 0.05)',
+        'warm-glow': '0 12px 32px -6px rgba(217, 93, 57, 0.28)',
+      },
     },
   },
   plugins: [],
-}
+};
