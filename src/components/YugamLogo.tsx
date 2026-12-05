@@ -21,20 +21,19 @@ export const YugamLogo: React.FC<YugamLogoProps> = ({
   const apexFill = variant === 'light' ? '#171B3D' : '#0F122B';
   const taglineColor = variant === 'light' ? '#4E546C' : '#C9D0E6';
 
-  const dimensions = {
-    sm: { width: 112, height: showTagline ? 38 : 26 },
-    md: { width: 138, height: showTagline ? 46 : 32 },
-    lg: { width: 220, height: showTagline ? 74 : 52 },
-    hero: { width: 320, height: showTagline ? 106 : 74 },
+  const sizeClasses = {
+    sm: 'w-[100px] sm:w-[112px]',
+    md: 'w-[116px] sm:w-[138px]',
+    lg: 'w-[175px] sm:w-[220px]',
+    hero: 'w-full max-w-[240px] sm:max-w-[320px]',
   }[size];
 
   const dimOthers = highlightPart === 'U' || highlightPart === 'A';
 
   return (
-    <div className={`inline-flex flex-col items-center select-none ${className}`}>
+    <div className={`inline-flex flex-col items-center select-none max-w-full ${sizeClasses} ${className}`}>
       <svg
-        width={dimensions.width}
-        height={dimensions.height}
+        className="w-full h-auto block"
         viewBox={showTagline ? '0 0 320 104' : '0 0 320 74'}
         fill="none"
         xmlns="http://www.w3.org/2000/svg"

@@ -144,7 +144,7 @@ export const WarmProcessShowcase: React.FC = () => {
       </div>
 
       {/* Animated Detail Stage */}
-      <div className="rounded-3xl bg-white border border-[#DFE3F0] shadow-brand-md p-8 sm:p-12 overflow-hidden relative">
+      <div className="rounded-3xl bg-white border border-[#DFE3F0] shadow-brand-md p-5 sm:p-10 lg:p-12 overflow-hidden relative">
         <AnimatePresence mode="wait">
           <motion.div
             key={current.id}

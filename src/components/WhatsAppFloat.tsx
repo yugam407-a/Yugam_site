@@ -14,7 +14,7 @@ export const WhatsAppFloat: React.FC = () => {
       initial={{ opacity: 0, scale: 0.7, y: 20 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={{ delay: 0.9, type: 'spring', stiffness: 260, damping: 20 }}
-      className="fixed bottom-6 right-6 z-50 group flex items-center"
+      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 group flex items-center"
       aria-label="Chat on WhatsApp"
     >
       <div className="relative flex items-center">
@@ -25,9 +25,9 @@ export const WhatsAppFloat: React.FC = () => {
         <motion.div
           whileHover={{ scale: 1.08 }}
           whileTap={{ scale: 0.94 }}
-          className="w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1fb858] text-white flex items-center justify-center shadow-lg shadow-[#25D366]/30 transition-colors"
+          className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#25D366] hover:bg-[#1fb858] text-white flex items-center justify-center shadow-lg shadow-[#25D366]/30 transition-colors"
         >
-          <MessageCircle className="w-7 h-7 fill-current" />
+          <MessageCircle className="w-6 h-6 sm:w-7 sm:h-7 fill-current" />
           <span className="absolute top-0 right-0 w-3.5 h-3.5 bg-[#5366B5] border-2 border-white rounded-full" />
         </motion.div>
       </div>

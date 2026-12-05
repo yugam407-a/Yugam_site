@@ -52,8 +52,8 @@ export const Contact: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F2F3F7] text-[#171B3D] overflow-x-hidden">
-      <section className="relative pt-16 pb-16 md:pt-24 md:pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
+    <div className="min-h-screen bg-[#F2F3F7] text-[#171B3D] overflow-x-clip">
+      <section className="relative pt-12 pb-12 md:pt-24 md:pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center overflow-hidden">
         <div
           aria-hidden="true"
           className="brand-orb brand-orb-slow absolute top-10 left-1/2 -translate-x-1/2 w-[620px] h-[280px] bg-[#5366B5]/15 blur-[120px] rounded-full pointer-events-none"
@@ -276,7 +276,7 @@ export const Contact: React.FC = () => {
                   </a>
                 </div>
 
-                <div className="w-full h-[360px] sm:h-[420px] rounded-2xl overflow-hidden border border-[#DFE3F0]">
+                <div className="w-full h-[280px] sm:h-[380px] lg:h-[420px] rounded-2xl overflow-hidden border border-[#DFE3F0]">
                   <iframe
                     title="Yugam HQ Location Map"
                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14010.518063259463!2d77.35626245!3d28.6258485!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce5456ef36d9f%3A0x3b7191b128613627!2sSector%2062%2C%20Noida%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"

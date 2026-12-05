@@ -39,8 +39,8 @@ export const Ventures: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F2F3F7] text-[#171B3D] overflow-x-hidden">
-      <section className="relative pt-16 pb-20 md:pt-24 md:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
+    <div className="min-h-screen bg-[#F2F3F7] text-[#171B3D] overflow-x-clip">
+      <section className="relative pt-12 pb-14 md:pt-24 md:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center overflow-hidden">
         <div
           aria-hidden="true"
           className="brand-orb brand-orb-slow absolute top-10 left-1/2 -translate-x-1/2 w-[620px] h-[300px] bg-gradient-to-r from-[#5366B5]/20 via-[#7485CE]/15 to-transparent blur-[120px] rounded-full pointer-events-none"
@@ -70,7 +70,7 @@ export const Ventures: React.FC = () => {
       {/* Flagship 1: Gatbandhan AI */}
       <section className="py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <BrandReveal>
-          <div className="rounded-3xl bg-white border border-[#DFE3F0] p-8 sm:p-12 lg:p-16 shadow-brand-md">
+          <div className="rounded-3xl bg-white border border-[#DFE3F0] p-5 sm:p-10 lg:p-16 shadow-brand-md">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
               <div className="lg:col-span-7 space-y-6">
                 <div className="flex flex-wrap items-center gap-3">
@@ -197,7 +197,7 @@ export const Ventures: React.FC = () => {
       {/* Flagship 2: Middle Bencher */}
       <section className="py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <BrandReveal delay={0.08}>
-          <div className="rounded-3xl bg-white border border-[#DFE3F0] p-8 sm:p-12 lg:p-16 shadow-brand-md">
+          <div className="rounded-3xl bg-white border border-[#DFE3F0] p-5 sm:p-10 lg:p-16 shadow-brand-md">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
               <div className="lg:col-span-7 space-y-6">
                 <div className="flex flex-wrap items-center gap-3">

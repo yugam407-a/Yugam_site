@@ -90,11 +90,11 @@ export const Home: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F2F3F7] text-[#171B3D] overflow-x-hidden">
+    <div className="min-h-screen bg-[#F2F3F7] text-[#171B3D] overflow-x-clip">
       {/* =========================================================================
           HERO SECTION (Digital-First Soft Grey + Midnight Navy & Electric Blue)
           ========================================================================= */}
-      <section className="relative pt-16 pb-24 md:pt-28 md:pb-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
+      <section className="relative pt-12 pb-16 sm:pt-16 sm:pb-24 md:pt-28 md:pb-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
         {/* Architectural dot backdrop + drifting ambient Electric Blue orbs */}
         <div
           aria-hidden="true"
@@ -125,7 +125,7 @@ export const Home: React.FC = () => {
           </motion.div>
 
           {/* Kinetic Masked Main Headline */}
-          <h1 className="font-heading font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight max-w-5xl text-[#171B3D] leading-[1.08]">
+          <h1 className="font-heading font-extrabold text-[2rem] sm:text-5xl lg:text-7xl tracking-tight max-w-5xl text-[#171B3D] leading-[1.1]">
             <TextMaskReveal delay={0.08}>Your Business. Our Focus.</TextMaskReveal>{' '}
             <span className="relative inline-block">
               <TextMaskReveal delay={0.22}>
@@ -204,49 +204,49 @@ export const Home: React.FC = () => {
             initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.55, ease: BRAND_EASE }}
-            className="mt-16 w-full max-w-4xl rounded-3xl bg-white p-6 sm:p-8 border border-[#DFE3F0] shadow-brand-md"
+            className="mt-12 sm:mt-16 w-full max-w-4xl rounded-3xl bg-white p-4 sm:p-8 border border-[#DFE3F0] shadow-brand-md"
           >
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-left divide-y md:divide-y-0 md:divide-x divide-[#ECEFF9]">
-              <div className="pt-3 md:pt-0">
-                <div className="text-xs font-mono uppercase tracking-wider text-[#4E546C] mb-1">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6 text-left md:divide-x divide-[#ECEFF9]">
+              <div className="p-3 sm:p-0 rounded-2xl bg-[#F2F3F7]/70 md:bg-transparent">
+                <div className="text-[10px] sm:text-xs font-mono uppercase tracking-wider text-[#4E546C] mb-1">
                   Portfolio Brands
                 </div>
-                <div className="text-2xl sm:text-3xl font-heading font-extrabold text-[#171B3D] flex items-baseline gap-1.5">
+                <div className="text-xl sm:text-3xl font-heading font-extrabold text-[#171B3D] flex items-baseline gap-1.5">
                   <AnimatedCounter to={50} suffix="+" />
-                  <span className="text-[#5366B5] text-sm font-semibold">Scaled</span>
+                  <span className="text-[#5366B5] text-xs sm:text-sm font-semibold">Scaled</span>
                 </div>
                 <div className="text-[11px] text-[#4E546C] mt-1">Retail, D2C, Tech & B2B</div>
               </div>
 
-              <div className="pt-3 md:pt-0 md:pl-6">
-                <div className="text-xs font-mono uppercase tracking-wider text-[#4E546C] mb-1">
+              <div className="p-3 sm:p-0 md:pl-6 rounded-2xl bg-[#F2F3F7]/70 md:bg-transparent">
+                <div className="text-[10px] sm:text-xs font-mono uppercase tracking-wider text-[#4E546C] mb-1">
                   Lead Growth
                 </div>
-                <div className="text-2xl sm:text-3xl font-heading font-extrabold text-[#5366B5] flex items-baseline gap-1.5">
+                <div className="text-xl sm:text-3xl font-heading font-extrabold text-[#5366B5] flex items-baseline gap-1.5">
                   <AnimatedCounter to={3.4} decimals={1} suffix="x" />
-                  <span className="text-[#171B3D] text-sm font-semibold">Avg.</span>
+                  <span className="text-[#171B3D] text-xs sm:text-sm font-semibold">Avg.</span>
                 </div>
                 <div className="text-[11px] text-[#4E546C] mt-1">Within first 60 days</div>
               </div>
 
-              <div className="pt-3 md:pt-0 md:pl-6">
-                <div className="text-xs font-mono uppercase tracking-wider text-[#4E546C] mb-1">
+              <div className="p-3 sm:p-0 md:pl-6 rounded-2xl bg-[#F2F3F7]/70 md:bg-transparent">
+                <div className="text-[10px] sm:text-xs font-mono uppercase tracking-wider text-[#4E546C] mb-1">
                   Production Rig
                 </div>
-                <div className="text-2xl sm:text-3xl font-heading font-extrabold text-[#171B3D] flex items-baseline gap-1.5">
+                <div className="text-xl sm:text-3xl font-heading font-extrabold text-[#171B3D] flex items-baseline gap-1.5">
                   <AnimatedCounter to={100} suffix="%" />
-                  <span className="text-emerald-600 text-sm font-semibold">In-House</span>
+                  <span className="text-emerald-600 text-xs sm:text-sm font-semibold">In-House</span>
                 </div>
                 <div className="text-[11px] text-[#4E546C] mt-1">Zero freelance lag</div>
               </div>
 
-              <div className="pt-3 md:pt-0 md:pl-6">
-                <div className="text-xs font-mono uppercase tracking-wider text-[#4E546C] mb-1">
+              <div className="p-3 sm:p-0 md:pl-6 rounded-2xl bg-[#F2F3F7]/70 md:bg-transparent">
+                <div className="text-[10px] sm:text-xs font-mono uppercase tracking-wider text-[#4E546C] mb-1">
                   Client Rating
                 </div>
-                <div className="text-2xl sm:text-3xl font-heading font-extrabold text-[#171B3D] flex items-center gap-1.5">
+                <div className="text-xl sm:text-3xl font-heading font-extrabold text-[#171B3D] flex items-center gap-1.5">
                   <AnimatedCounter to={4.9} decimals={1} />
-                  <Star className="w-5 h-5 fill-[#5366B5] text-[#5366B5]" />
+                  <Star className="w-4 h-4 sm:w-5 sm:h-5 fill-[#5366B5] text-[#5366B5]" />
                 </div>
                 <div className="text-[11px] text-[#4E546C] mt-1">38+ verified reviews</div>
               </div>

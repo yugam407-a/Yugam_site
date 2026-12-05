@@ -10,13 +10,13 @@ export const BrandMarkShowcase: React.FC = () => {
   const [focus, setFocus] = useState<FocusLetter>('none');
 
   return (
-    <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       <BrandReveal>
-        <div className="rounded-[2rem] bg-[#171B3D] text-white p-8 sm:p-12 lg:p-16 relative overflow-hidden shadow-brand-md border border-[#232859]">
+        <div className="rounded-3xl sm:rounded-[2rem] bg-[#171B3D] text-white p-5 sm:p-12 lg:p-16 relative overflow-hidden shadow-brand-md border border-[#232859]">
           {/* Decorative Left Electric Blue Spine inspired by Slide 1 */}
           <div
             aria-hidden="true"
-            className="absolute left-0 top-0 bottom-0 w-2 bg-gradient-to-b from-[#5366B5] via-[#7485CE] to-[#5366B5]"
+            className="absolute left-0 top-0 bottom-0 w-1.5 sm:w-2 bg-gradient-to-b from-[#5366B5] via-[#7485CE] to-[#5366B5]"
           />
 
           {/* Ambient Electric Blue bloom */}
@@ -25,15 +25,15 @@ export const BrandMarkShowcase: React.FC = () => {
             className="brand-orb brand-orb-slow absolute -top-20 right-10 w-80 h-80 rounded-full bg-[#5366B5]/25 blur-[100px] pointer-events-none"
           />
 
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center pl-2 sm:pl-0">
             {/* Left Copy & Interactive U / A Story Selectors */}
-            <div className="lg:col-span-6 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#5366B5]/25 border border-[#7485CE]/40 text-[#C9D0E6] text-xs font-mono font-semibold">
+            <div className="lg:col-span-6 space-y-5 sm:space-y-6 order-2 lg:order-1">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#5366B5]/25 border border-[#7485CE]/40 text-[#C9D0E6] text-[11px] sm:text-xs font-mono font-semibold">
                 <Sparkles className="w-3.5 h-3.5 text-[#7485CE]" />
                 <span>THE STORY BEHIND THE MARK</span>
               </div>
 
-              <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-white tracking-tight leading-tight">
+              <h2 className="font-heading font-extrabold text-2xl sm:text-4xl text-white tracking-tight leading-tight">
                 A Mark Built for Business Growth.
               </h2>
 
@@ -99,11 +99,11 @@ export const BrandMarkShowcase: React.FC = () => {
             </div>
 
             {/* Right Crisp White Rounded Logo Plaque mirroring Slide 1 & 7 */}
-            <div className="lg:col-span-6 flex flex-col items-center">
+            <div className="lg:col-span-6 flex flex-col items-center order-1 lg:order-2">
               <motion.div
                 whileHover={{ scale: 1.02, y: -3 }}
                 transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-                className="w-full max-w-md rounded-[2rem] bg-white px-8 py-12 shadow-2xl flex flex-col items-center justify-center relative"
+                className="w-full max-w-md rounded-2xl sm:rounded-[2rem] bg-white px-5 py-8 sm:px-8 sm:py-12 shadow-2xl flex flex-col items-center justify-center relative"
               >
                 <YugamLogo size="hero" showTagline={true} variant="light" highlightPart={focus} />
 

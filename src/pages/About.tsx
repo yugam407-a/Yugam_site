@@ -62,8 +62,8 @@ export const About: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F2F3F7] text-[#171B3D] overflow-x-hidden">
-      <section className="relative pt-16 pb-12 md:pt-24 md:pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div className="min-h-screen bg-[#F2F3F7] text-[#171B3D] overflow-x-clip">
+      <section className="relative pt-12 pb-10 md:pt-24 md:pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
         <div
           aria-hidden="true"
           className="brand-orb brand-orb-slow absolute top-10 left-1/2 -translate-x-1/2 w-[620px] h-[300px] bg-[#5366B5]/15 blur-[120px] rounded-full pointer-events-none"

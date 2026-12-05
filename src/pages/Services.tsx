@@ -164,8 +164,8 @@ export const Services: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F2F3F7] text-[#171B3D] overflow-x-hidden">
-      <section className="relative pt-16 pb-20 md:pt-24 md:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
+    <div className="min-h-screen bg-[#F2F3F7] text-[#171B3D] overflow-x-clip">
+      <section className="relative pt-12 pb-14 md:pt-24 md:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center overflow-hidden">
         <div
           aria-hidden="true"
           className="brand-orb brand-orb-slow absolute top-6 left-1/2 -translate-x-1/2 w-[560px] h-[280px] bg-gradient-to-r from-[#5366B5]/20 via-[#7485CE]/15 to-transparent blur-[110px] rounded-full pointer-events-none"
@@ -192,7 +192,7 @@ export const Services: React.FC = () => {
 
           {/* Animated Sliding Pill Toggle */}
           <div className="pt-6 flex items-center justify-center">
-            <div className="p-1.5 rounded-2xl bg-[#E4E7F2] border border-[#DFE3F0] inline-flex items-center gap-1 shadow-inner">
+            <div className="p-1.5 rounded-2xl bg-[#E4E7F2] border border-[#DFE3F0] inline-flex items-center gap-1 shadow-inner max-w-full">
               {(['retainer', 'standalone'] as const).map((mode) => {
                 const active = billingType === mode;
                 return (
@@ -200,7 +200,7 @@ export const Services: React.FC = () => {
                     key={mode}
                     type="button"
                     onClick={() => setBillingType(mode)}
-                    className={`relative px-6 py-2.5 rounded-xl text-xs font-heading font-bold transition-colors z-10 ${
+                    className={`relative px-3.5 sm:px-6 py-2.5 rounded-xl text-[11px] sm:text-xs font-heading font-bold transition-colors z-10 whitespace-nowrap ${
                       active ? 'text-[#171B3D]' : 'text-[#4E546C] hover:text-[#171B3D]'
                     }`}
                   >
@@ -212,8 +212,8 @@ export const Services: React.FC = () => {
                       />
                     )}
                     {mode === 'retainer'
-                      ? 'Monthly Growth Retainers'
-                      : 'Standalone / One-Time Projects'}
+                      ? 'Monthly Retainers'
+                      : 'Standalone Projects'}
                   </button>
                 );
               })}
