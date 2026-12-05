@@ -18,7 +18,7 @@ export const WhatsAppFloat: React.FC = () => {
       aria-label="Chat on WhatsApp"
     >
       <div className="relative flex items-center">
-        <span className="hidden sm:inline-block mr-3 px-3.5 py-1.5 rounded-full bg-[#FFFDF9] border border-[#E7DFD3] text-xs font-semibold text-[#1C1917] shadow-warm-sm opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 pointer-events-none whitespace-nowrap">
+        <span className="hidden sm:inline-block mr-3 px-3.5 py-1.5 rounded-full bg-white border border-[#DFE3F0] text-xs font-semibold text-[#171B3D] shadow-brand-sm opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 pointer-events-none whitespace-nowrap">
           Quick Connect on WhatsApp
         </span>
 
@@ -28,7 +28,7 @@ export const WhatsAppFloat: React.FC = () => {
           className="w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1fb858] text-white flex items-center justify-center shadow-lg shadow-[#25D366]/30 transition-colors"
         >
           <MessageCircle className="w-7 h-7 fill-current" />
-          <span className="absolute top-0 right-0 w-3.5 h-3.5 bg-[#F59E0B] border-2 border-[#FAF6F0] rounded-full" />
+          <span className="absolute top-0 right-0 w-3.5 h-3.5 bg-[#5366B5] border-2 border-white rounded-full" />
         </motion.div>
       </div>
     </motion.a>

@@ -8,8 +8,8 @@
   }
 
   body {
-    background-color: #FAF6F0;
-    color: #1C1917;
+    background-color: #F2F3F7;
+    color: #171B3D;
     font-family: 'Inter', system-ui, sans-serif;
     letter-spacing: -0.012em;
   }
@@ -19,33 +19,24 @@
     letter-spacing: -0.025em;
   }
 
-  .font-serif-editorial {
-    font-family: 'Fraunces', Georgia, serif;
-  }
-
   .font-mono {
     font-family: 'JetBrains Mono', monospace;
   }
 }
 
-/* Warm Glassmorphism */
-.warm-glass {
-  background: rgba(255, 253, 249, 0.82);
+/* Digital-First Frosted Glass Navbar */
+.brand-glass {
+  background: rgba(255, 255, 255, 0.86);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(231, 223, 211, 0.9);
-  box-shadow: 0 2px 16px -4px rgba(28, 25, 23, 0.05);
+  border-bottom: 1px solid rgba(223, 227, 240, 0.9);
+  box-shadow: 0 2px 18px -4px rgba(23, 27, 61, 0.06);
 }
 
-.warm-card {
-  background: #FFFDF9;
-  border: 1px solid #E7DFD3;
-  box-shadow: 0 4px 20px -4px rgba(28, 25, 23, 0.05);
-}
-
-/* Subtle paper grain texture using pure SVG data URI (compositor-safe, pointer-events none) */
-.warm-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+/* Subtle architectural dot grid for brand backdrop */
+.brand-dot-grid {
+  background-image: radial-gradient(rgba(83, 102, 181, 0.14) 1px, transparent 1px);
+  background-size: 26px 26px;
 }
 
 /* Marquee GPU animation (respects reduced motion & pause state) */
@@ -73,26 +64,48 @@
   }
 }
 
-/* Warm ambient float (GPU transform only) */
-@keyframes warm-float {
+/* Ambient float orbs (GPU transform only) */
+@keyframes brand-float {
   0%, 100% {
     transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    transform: translate3d(18px, -14px, 0) scale(1.04);
+    transform: translate3d(20px, -16px, 0) scale(1.05);
   }
 }
 
-.warm-orb {
+.brand-orb {
   will-change: transform;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .warm-orb-slow {
-    animation: warm-float 14s ease-in-out infinite;
+  .brand-orb-slow {
+    animation: brand-float 14s ease-in-out infinite;
   }
-  .warm-orb-delayed {
-    animation: warm-float 18s ease-in-out -6s infinite reverse;
+  .brand-orb-delayed {
+    animation: brand-float 18s ease-in-out -6s infinite reverse;
+  }
+}
+
+/* Native CSS Scroll-Driven Entry Reveal (Progressive Enhancement per Modern Web Guidance) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes scroll-depth-in {
+      from {
+        opacity: 0.35;
+        transform: translate3d(0, 26px, 0) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    .scroll-depth-card {
+      animation: scroll-depth-in auto linear backwards;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 85%;
+    }
   }
 }
 
@@ -106,12 +119,12 @@
   width: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #FAF6F0;
+  background: #F2F3F7;
 }
 ::-webkit-scrollbar-thumb {
-  background: #D6CBB9;
+  background: #C9D0E6;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #B8A994;
+  background: #5366B5;
 }

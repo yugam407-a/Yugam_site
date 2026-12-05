@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Compass, Layers, Video, TrendingUp, CheckCircle2, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { WARM_EASE, WarmReveal } from './MotionPrimitives';
+import { BRAND_EASE, BrandReveal } from './MotionPrimitives';
 
 const PHASES = [
   {
@@ -11,15 +11,15 @@ const PHASES = [
     label: 'Plan & Audit',
     duration: 'Days 1 – 3',
     icon: Compass,
-    color: '#D95D39',
-    softBg: '#FCEEE9',
+    color: '#171B3D',
+    softBg: '#ECEFF9',
     title: 'Strategic Blueprint & Funnel Diagnostics',
     summary:
-      'We dissect your unit economics, competitor positioning, and traffic leaks before writing a single line of code or rolling a camera.',
+      'We put your business at the center — auditing traffic leaks, margins, and competitor blindspots before rolling a camera or writing code.',
     bullets: [
       'Conversion bottleneck & margin audit',
       'Audience persona & hook angle mapping',
-      '90-day integrated growth roadmap',
+      '90-day integrated PLAN → CREATE → GROW roadmap',
     ],
     metricLabel: 'Clarity Score',
     metricValue: '100% Aligned',
@@ -30,13 +30,13 @@ const PHASES = [
     label: 'Create Web',
     duration: 'Days 4 – 14',
     icon: Layers,
-    color: '#D97706',
-    softBg: '#FEF3C7',
+    color: '#5366B5',
+    softBg: '#ECEFF9',
     title: 'Sub-Second Storefronts & Landing Funnels',
     summary:
-      'Engineered with modern React & Next.js architecture to keep bounce rates low, Core Web Vitals above 95, and lead capture frictionless.',
+      'Digital-first React & Next.js architecture engineered for clean trust, Core Web Vitals above 95, and frictionless inquiry capture.',
     bullets: [
-      'Custom responsive UI with warm brand identity',
+      'Custom responsive UI aligned to brand identity',
       'Instant WhatsApp, CRM & payment handoffs',
       'Technical SEO & GA4 conversion telemetry',
     ],
@@ -49,15 +49,15 @@ const PHASES = [
     label: 'Cinema Shoot',
     duration: 'Days 7 – 20',
     icon: Video,
-    color: '#B84322',
-    softBg: '#FCEEE9',
+    color: '#3F509E',
+    softBg: '#ECEFF9',
     title: 'On-Location 4K Production & Viral Editing',
     summary:
       'Our Noida studio crew brings cinema cameras, lighting, and teleprompters straight to your space to capture authentic story-led reels.',
     bullets: [
       '3-second hook scripting for modern feeds',
       'Multi-cam 4K shoot + studio wireless audio',
-      'Motion captions, SFX & warm colour grade',
+      'Motion captions, SFX & crisp colour grade',
     ],
     metricLabel: 'Hook Retention',
     metricValue: '78% Avg.',
@@ -65,14 +65,14 @@ const PHASES = [
   {
     id: 'scale',
     num: '04',
-    label: 'Paid Scale',
+    label: 'Upward Grow',
     duration: 'Ongoing Sprints',
     icon: TrendingUp,
-    color: '#4D7C0F',
-    softBg: '#ECFCCB',
+    color: '#5366B5',
+    softBg: '#ECEFF9',
     title: 'Precision Meta & Google Ad Calibration',
     summary:
-      'We connect our custom video creatives directly to high-intent ad funnels, trimming wasted spend and compounding profitable ROAS.',
+      'Embodying the rising geometric A peak: we pair custom creatives directly with high-intent funnels to trim wasted spend and scale ROAS.',
     bullets: [
       'Google Search + Meta multi-funnel testing',
       'Bi-weekly creative refreshes against fatigue',
@@ -90,24 +90,22 @@ export const WarmProcessShowcase: React.FC = () => {
 
   return (
     <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-      <WarmReveal>
+      <BrandReveal>
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
           <div>
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FCEEE9] border border-[#F5CBBF] text-[#B84322] text-xs font-mono font-semibold mb-3">
-              <span>INTERACTIVE PLAYBOOK</span>
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ECEFF9] border border-[#D4DBF2] text-[#5366B5] text-xs font-mono font-semibold mb-3">
+              <span>OUR PROMISE // INTERACTIVE PLAYBOOK</span>
             </span>
-            <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#1C1917] tracking-tight">
+            <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#171B3D] tracking-tight">
               Plan. Create.{' '}
-              <span className="font-serif-editorial italic font-semibold text-[#D95D39]">
-                Grow Together.
-              </span>
+              <span className="text-[#5366B5]">Move Forward.</span>
             </h2>
           </div>
-          <p className="text-sm text-[#57534E] max-w-md">
-            Scrub through the four synchronized phases of a Yugam engagement—zero handoff friction between strategy, code, camera, and media buying.
+          <p className="text-sm text-[#4E546C] max-w-md">
+            Scrub through the four synchronized phases of a Yugam sprint—zero handoff friction between strategy, code, camera, and paid growth.
           </p>
         </div>
-      </WarmReveal>
+      </BrandReveal>
 
       {/* Interactive Phase Selector Bar */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
@@ -121,39 +119,39 @@ export const WarmProcessShowcase: React.FC = () => {
               onClick={() => setActiveIndex(idx)}
               className={`relative text-left p-4 rounded-2xl border transition-colors ${
                 isActive
-                  ? 'border-[#D95D39] text-[#1C1917]'
-                  : 'border-[#E7DFD3] bg-[#FFFDF9]/70 text-[#57534E] hover:border-[#D6CBB9]'
+                  ? 'border-[#5366B5] text-[#171B3D]'
+                  : 'border-[#DFE3F0] bg-white/80 text-[#4E546C] hover:border-[#5366B5]/50'
               }`}
             >
               {isActive && (
                 <motion.div
-                  layoutId="warm-phase-active"
+                  layoutId="brand-phase-active"
                   transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                  className="absolute inset-0 rounded-2xl bg-[#FFFDF9] shadow-warm-md -z-10"
+                  className="absolute inset-0 rounded-2xl bg-white shadow-brand-md -z-10"
                 />
               )}
               <div className="flex items-center justify-between mb-1.5">
                 <span className="font-mono text-xs font-bold" style={{ color: phase.color }}>
                   {phase.num}
                 </span>
-                <PhaseIcon className="w-4 h-4" style={{ color: isActive ? phase.color : '#A8A29E' }} />
+                <PhaseIcon className="w-4 h-4" style={{ color: isActive ? phase.color : '#8E95B0' }} />
               </div>
               <div className="font-heading font-bold text-sm">{phase.label}</div>
-              <div className="text-[11px] font-mono text-[#78716C] mt-0.5">{phase.duration}</div>
+              <div className="text-[11px] font-mono text-[#6B728E] mt-0.5">{phase.duration}</div>
             </button>
           );
         })}
       </div>
 
       {/* Animated Detail Stage */}
-      <div className="rounded-3xl bg-[#FFFDF9] border border-[#E7DFD3] shadow-warm-md p-8 sm:p-12 overflow-hidden relative">
+      <div className="rounded-3xl bg-white border border-[#DFE3F0] shadow-brand-md p-8 sm:p-12 overflow-hidden relative">
         <AnimatePresence mode="wait">
           <motion.div
             key={current.id}
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -14 }}
-            transition={{ duration: 0.35, ease: WARM_EASE }}
+            transition={{ duration: 0.35, ease: BRAND_EASE }}
             className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
           >
             <div className="lg:col-span-7 space-y-5">
@@ -164,16 +162,16 @@ export const WarmProcessShowcase: React.FC = () => {
                 >
                   <Icon className="w-5 h-5" />
                 </div>
-                <span className="font-mono text-xs font-semibold text-[#78716C] uppercase tracking-wider">
+                <span className="font-mono text-xs font-semibold text-[#6B728E] uppercase tracking-wider">
                   Phase {current.num} • {current.duration}
                 </span>
               </div>
 
-              <h3 className="font-heading font-extrabold text-2xl sm:text-3xl text-[#1C1917]">
+              <h3 className="font-heading font-extrabold text-2xl sm:text-3xl text-[#171B3D]">
                 {current.title}
               </h3>
 
-              <p className="text-sm sm:text-base text-[#57534E] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#4E546C] leading-relaxed">
                 {current.summary}
               </p>
 
@@ -183,52 +181,47 @@ export const WarmProcessShowcase: React.FC = () => {
                     key={b}
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.08 * bIdx, duration: 0.35, ease: WARM_EASE }}
-                    className="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-[#1C1917]"
+                    transition={{ delay: 0.08 * bIdx, duration: 0.35, ease: BRAND_EASE }}
+                    className="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-[#171B3D]"
                   >
-                    <CheckCircle2 className="w-4 h-4 shrink-0" style={{ color: current.color }} />
+                    <CheckCircle2 className="w-4 h-4 shrink-0 text-[#5366B5]" />
                     <span>{b}</span>
                   </motion.li>
                 ))}
               </ul>
             </div>
 
-            {/* Right Visual Kinetic Meter */}
+            {/* Right Midnight Navy Kinetic Meter */}
             <div className="lg:col-span-5">
-              <div className="rounded-2xl bg-[#FAF6F0] border border-[#E7DFD3] p-6 sm:p-8 space-y-5">
+              <div className="rounded-2xl bg-[#171B3D] text-white p-6 sm:p-8 space-y-5 shadow-lg">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono uppercase tracking-wider text-[#78716C]">
+                  <span className="text-xs font-mono uppercase tracking-wider text-[#C9D0E6]">
                     {current.metricLabel}
                   </span>
-                  <span
-                    className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold"
-                    style={{ backgroundColor: current.softBg, color: current.color }}
-                  >
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-[#5366B5] text-white">
                     PHASE {current.num}
                   </span>
                 </div>
 
-                <div className="font-heading font-extrabold text-4xl text-[#1C1917]">
+                <div className="font-heading font-extrabold text-4xl text-white">
                   {current.metricValue}
                 </div>
 
-                {/* Animated Progress Bar */}
-                <div className="w-full h-2.5 rounded-full bg-[#E7DFD3] overflow-hidden">
+                <div className="w-full h-2.5 rounded-full bg-white/15 overflow-hidden">
                   <motion.div
                     initial={{ scaleX: 0 }}
                     animate={{ scaleX: (activeIndex + 1) / PHASES.length }}
-                    transition={{ duration: 0.65, ease: WARM_EASE }}
-                    style={{ backgroundColor: current.color, transformOrigin: 'left' }}
-                    className="h-full w-full rounded-full"
+                    transition={{ duration: 0.65, ease: BRAND_EASE }}
+                    style={{ transformOrigin: 'left' }}
+                    className="h-full w-full rounded-full bg-gradient-to-r from-[#5366B5] to-[#8C9CEB]"
                   />
                 </div>
 
-                <div className="pt-2 flex items-center justify-between text-xs text-[#57534E]">
-                  <span>Pipeline Progress</span>
+                <div className="pt-2 flex items-center justify-between text-xs text-[#C9D0E6]">
+                  <span>Growth Trajectory</span>
                   <Link
                     to="/contact"
-                    className="inline-flex items-center gap-1 font-heading font-bold hover:underline"
-                    style={{ color: current.color }}
+                    className="inline-flex items-center gap-1 font-heading font-bold text-white hover:text-[#9BA9EA]"
                   >
                     <span>Start Phase 01</span>
                     <ArrowRight className="w-3.5 h-3.5" />

@@ -4,21 +4,24 @@ import {
   useMotionValue,
   useSpring,
   useTransform,
+  useMotionTemplate,
   useScroll,
   useInView,
   animate,
 } from 'framer-motion';
 
-export const WARM_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+export const BRAND_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+// Export alias for backwards compatibility
+export const WARM_EASE = BRAND_EASE;
 
-interface WarmRevealProps {
+interface BrandRevealProps {
   children: React.ReactNode;
   delay?: number;
   className?: string;
   y?: number;
 }
 
-export const WarmReveal: React.FC<WarmRevealProps> = ({
+export const BrandReveal: React.FC<BrandRevealProps> = ({
   children,
   delay = 0,
   className = '',
@@ -29,13 +32,15 @@ export const WarmReveal: React.FC<WarmRevealProps> = ({
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.7, delay, ease: WARM_EASE }}
+      transition={{ duration: 0.72, delay, ease: BRAND_EASE }}
       className={className}
     >
       {children}
     </motion.div>
   );
 };
+
+export const WarmReveal = BrandReveal;
 
 interface TextMaskRevealProps {
   children: React.ReactNode;
@@ -54,7 +59,7 @@ export const TextMaskReveal: React.FC<TextMaskRevealProps> = ({
         className="inline-block"
         initial={{ y: '115%', opacity: 0 }}
         animate={{ y: '0%', opacity: 1 }}
-        transition={{ duration: 0.78, delay, ease: WARM_EASE }}
+        transition={{ duration: 0.78, delay, ease: BRAND_EASE }}
       >
         {children}
       </motion.span>
@@ -65,32 +70,47 @@ export const TextMaskReveal: React.FC<TextMaskRevealProps> = ({
 interface TiltCardProps {
   children: React.ReactNode;
   className?: string;
+  spotlightColor?: string;
 }
 
-export const TiltCard: React.FC<TiltCardProps> = ({ children, className = '' }) => {
+export const TiltCard: React.FC<TiltCardProps> = ({
+  children,
+  className = '',
+  spotlightColor = 'rgba(83, 102, 181, 0.13)',
+}) => {
   const ref = useRef<HTMLDivElement>(null);
   const mouseX = useMotionValue(0.5);
   const mouseY = useMotionValue(0.5);
+  const spotX = useMotionValue(-200);
+  const spotY = useMotionValue(-200);
 
   const rotateX = useSpring(useTransform(mouseY, [0, 1], [5, -5]), {
-    stiffness: 220,
+    stiffness: 240,
     damping: 22,
   });
   const rotateY = useSpring(useTransform(mouseX, [0, 1], [-5, 5]), {
-    stiffness: 220,
+    stiffness: 240,
     damping: 22,
   });
+
+  const glareBg = useMotionTemplate`radial-gradient(320px circle at ${spotX}px ${spotY}px, ${spotlightColor}, transparent 75%)`;
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!ref.current) return;
     const rect = ref.current.getBoundingClientRect();
-    mouseX.set((e.clientX - rect.left) / rect.width);
-    mouseY.set((e.clientY - rect.top) / rect.height);
+    const px = e.clientX - rect.left;
+    const py = e.clientY - rect.top;
+    mouseX.set(px / rect.width);
+    mouseY.set(py / rect.height);
+    spotX.set(px);
+    spotY.set(py);
   };
 
   const handleMouseLeave = () => {
     mouseX.set(0.5);
     mouseY.set(0.5);
+    spotX.set(-200);
+    spotY.set(-200);
   };
 
   return (
@@ -101,13 +121,19 @@ export const TiltCard: React.FC<TiltCardProps> = ({ children, className = '' }) 
       style={{
         rotateX,
         rotateY,
-        transformPerspective: 900,
+        transformPerspective: 920,
       }}
-      whileHover={{ y: -4 }}
-      transition={{ duration: 0.25, ease: WARM_EASE }}
-      className={className}
+      whileHover={{ y: -5 }}
+      transition={{ duration: 0.25, ease: BRAND_EASE }}
+      className={`relative overflow-hidden ${className}`}
     >
-      {children}
+      {/* Cursor-tracking Electric Blue luminous glare */}
+      <motion.div
+        aria-hidden="true"
+        style={{ background: glareBg }}
+        className="pointer-events-none absolute inset-0 z-0 opacity-0 group-hover:opacity-100 hover:opacity-100 transition-opacity duration-300"
+      />
+      <div className="relative z-10 h-full flex flex-col justify-between">{children}</div>
     </motion.div>
   );
 };
@@ -172,15 +198,13 @@ export const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
 }) => {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: '-40px' });
-  const [display, setDisplay] = useState(
-    `${prefix}${(0).toFixed(decimals)}${suffix}`
-  );
+  const [display, setDisplay] = useState(`${prefix}${(0).toFixed(decimals)}${suffix}`);
 
   useEffect(() => {
     if (!inView) return;
     const controls = animate(0, to, {
       duration: 1.4,
-      ease: WARM_EASE,
+      ease: BRAND_EASE,
       onUpdate: (latest) => {
         setDisplay(`${prefix}${latest.toFixed(decimals)}${suffix}`);
       },
@@ -202,7 +226,7 @@ export const ScrollProgressBar: React.FC = () => {
   return (
     <motion.div
       style={{ scaleX }}
-      className="scroll-progress-bar h-[2.5px] w-full bg-gradient-to-r from-[#D95D39] via-[#F59E0B] to-[#B84322]"
+      className="scroll-progress-bar h-[2.5px] w-full bg-gradient-to-r from-[#171B3D] via-[#5366B5] to-[#7485CE]"
       aria-hidden="true"
     />
   );

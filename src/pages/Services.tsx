@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Check, Sparkles, HelpCircle, Zap, Camera, Globe, ChevronDown } from 'lucide-react';
-import { WarmReveal, TiltCard, TextMaskReveal, WARM_EASE } from '../components/MotionPrimitives';
+import { BrandReveal, TiltCard, TextMaskReveal, BRAND_EASE } from '../components/MotionPrimitives';
 
 export const Services: React.FC = () => {
   const [billingType, setBillingType] = useState<'retainer' | 'standalone'>('retainer');
@@ -81,7 +81,7 @@ export const Services: React.FC = () => {
       price: 'from ₹45,000',
       timeline: '2 – 3 Weeks',
       description:
-        'Bespoke React or Next.js website engineered for speed, warm editorial UX, and high conversion rates.',
+        'Bespoke React or Next.js website engineered for speed, clean digital-first UX, and high conversion rates.',
       deliverables: [
         'Up to 8 custom designed, responsive pages',
         'Speed score 95+ on Google PageSpeed',
@@ -97,7 +97,7 @@ export const Services: React.FC = () => {
       price: 'from ₹30,000',
       timeline: '1 Week Turnaround',
       description:
-        'On-location shoot with cinema cameras, wireless audio, and warm lighting—scripted, directed, and edited.',
+        'On-location shoot with cinema cameras, wireless audio, and lighting—scripted, directed, and edited.',
       deliverables: [
         '1 full-day on-location shoot in Delhi NCR',
         'Director, DP, cinema lighting & sound rig',
@@ -115,7 +115,7 @@ export const Services: React.FC = () => {
       description:
         'Focused 30-day sprint to refresh your grid, optimize your bio & highlights, and deploy proven reel formats.',
       deliverables: [
-        'Full account audit & warm visual grid refresh',
+        'Full account audit & visual grid refresh',
         '30-day content calendar & hook scripting',
         '12 custom graphics/carousels + publishing',
         'Reels SEO & discovery keyword strategy',
@@ -164,35 +164,35 @@ export const Services: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#FAF6F0] text-[#1C1917] overflow-x-hidden">
+    <div className="min-h-screen bg-[#F2F3F7] text-[#171B3D] overflow-x-hidden">
       <section className="relative pt-16 pb-20 md:pt-24 md:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
         <div
           aria-hidden="true"
-          className="warm-orb warm-orb-slow absolute top-6 left-1/2 -translate-x-1/2 w-[560px] h-[280px] bg-gradient-to-r from-[#D95D39]/14 via-[#F59E0B]/16 to-transparent blur-[110px] rounded-full pointer-events-none"
+          className="brand-orb brand-orb-slow absolute top-6 left-1/2 -translate-x-1/2 w-[560px] h-[280px] bg-gradient-to-r from-[#5366B5]/20 via-[#7485CE]/15 to-transparent blur-[110px] rounded-full pointer-events-none"
         />
 
         <div className="relative z-10 max-w-4xl mx-auto space-y-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FCEEE9] border border-[#F5CBBF] text-[#B84322] text-xs font-mono font-semibold">
-            <Sparkles className="w-3.5 h-3.5 text-[#D95D39]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ECEFF9] border border-[#D4DBF2] text-[#5366B5] text-xs font-mono font-semibold">
+            <Sparkles className="w-3.5 h-3.5 text-[#5366B5]" />
             <span>CAPABILITIES & TRANSPARENT PRICING</span>
           </div>
 
-          <h1 className="font-heading font-extrabold text-4xl sm:text-6xl text-[#1C1917] tracking-tight leading-tight">
+          <h1 className="font-heading font-extrabold text-4xl sm:text-6xl text-[#171B3D] tracking-tight leading-tight">
             <TextMaskReveal>Predictable Growth Systems.</TextMaskReveal>{' '}
             <TextMaskReveal delay={0.14}>
-              <span className="font-serif-editorial italic font-semibold bg-gradient-to-r from-[#D95D39] to-[#D97706] bg-clip-text text-transparent pr-1">
+              <span className="bg-gradient-to-r from-[#5366B5] to-[#171B3D] bg-clip-text text-transparent pr-1">
                 Zero Hidden Surprises.
               </span>
             </TextMaskReveal>
           </h1>
 
-          <p className="text-[#57534E] text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+          <p className="text-[#4E546C] text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
             Choose an integrated monthly growth retainer for compounding brand equity, or pick a standalone sprint tailored to your immediate milestone.
           </p>
 
           {/* Animated Sliding Pill Toggle */}
           <div className="pt-6 flex items-center justify-center">
-            <div className="p-1.5 rounded-2xl bg-[#F3ECE1] border border-[#E7DFD3] inline-flex items-center gap-1 shadow-inner">
+            <div className="p-1.5 rounded-2xl bg-[#E4E7F2] border border-[#DFE3F0] inline-flex items-center gap-1 shadow-inner">
               {(['retainer', 'standalone'] as const).map((mode) => {
                 const active = billingType === mode;
                 return (
@@ -201,14 +201,14 @@ export const Services: React.FC = () => {
                     type="button"
                     onClick={() => setBillingType(mode)}
                     className={`relative px-6 py-2.5 rounded-xl text-xs font-heading font-bold transition-colors z-10 ${
-                      active ? 'text-[#1C1917]' : 'text-[#57534E] hover:text-[#1C1917]'
+                      active ? 'text-[#171B3D]' : 'text-[#4E546C] hover:text-[#171B3D]'
                     }`}
                   >
                     {active && (
                       <motion.span
                         layoutId="billing-pill"
                         transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                        className="absolute inset-0 rounded-xl bg-[#FFFDF9] shadow-warm-sm border border-[#E7DFD3] -z-10"
+                        className="absolute inset-0 rounded-xl bg-white shadow-brand-sm border border-[#DFE3F0] -z-10"
                       />
                     )}
                     {mode === 'retainer'
@@ -230,54 +230,54 @@ export const Services: React.FC = () => {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -14 }}
-              transition={{ duration: 0.32, ease: WARM_EASE }}
+              transition={{ duration: 0.32, ease: BRAND_EASE }}
               className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch"
             >
               {retainers.map((tier) => (
                 <TiltCard
                   key={tier.id}
-                  className={`relative rounded-3xl p-8 flex flex-col justify-between bg-[#FFFDF9] ${
+                  className={`relative rounded-3xl p-8 bg-white ${
                     tier.popular
-                      ? 'border-2 border-[#D95D39] shadow-warm-md lg:-translate-y-2'
-                      : 'border border-[#E7DFD3] shadow-warm-sm'
+                      ? 'border-2 border-[#5366B5] shadow-brand-md lg:-translate-y-2'
+                      : 'border border-[#DFE3F0] shadow-brand-sm'
                   }`}
                 >
                   {tier.popular && (
-                    <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-[#D95D39] to-[#F59E0B] text-white text-[11px] font-heading font-extrabold uppercase tracking-wider shadow-md whitespace-nowrap">
+                    <div className="mb-3 inline-block px-3.5 py-1 rounded-full bg-gradient-to-r from-[#5366B5] to-[#171B3D] text-white text-[11px] font-heading font-extrabold uppercase tracking-wider shadow-sm">
                       {tier.badge}
                     </div>
                   )}
 
                   <div>
                     {!tier.popular && (
-                      <span className="text-[11px] font-mono text-[#78716C] uppercase tracking-widest font-semibold block mb-2">
+                      <span className="text-[11px] font-mono text-[#4E546C] uppercase tracking-widest font-semibold block mb-2">
                         {tier.badge}
                       </span>
                     )}
 
-                    <h3 className="font-heading font-extrabold text-2xl text-[#1C1917] mt-1">
+                    <h3 className="font-heading font-extrabold text-2xl text-[#171B3D] mt-1">
                       {tier.name}
                     </h3>
 
-                    <p className="text-xs text-[#57534E] mt-2 min-h-[36px] leading-relaxed">
+                    <p className="text-xs text-[#4E546C] mt-2 min-h-[36px] leading-relaxed">
                       {tier.description}
                     </p>
 
-                    <div className="mt-6 pb-6 border-b border-[#EFE7DA] flex items-baseline gap-1.5">
-                      <span className="font-heading font-extrabold text-4xl text-[#1C1917]">
+                    <div className="mt-6 pb-6 border-b border-[#ECEFF9] flex items-baseline gap-1.5">
+                      <span className="font-heading font-extrabold text-4xl text-[#171B3D]">
                         {tier.price}
                       </span>
-                      <span className="text-xs text-[#78716C] font-mono">{tier.period}</span>
+                      <span className="text-xs text-[#4E546C] font-mono">{tier.period}</span>
                     </div>
 
                     <div className="mt-6 space-y-3">
-                      <div className="text-[11px] font-mono text-[#D95D39] uppercase tracking-wider font-bold">
+                      <div className="text-[11px] font-mono text-[#5366B5] uppercase tracking-wider font-bold">
                         What's Included:
                       </div>
                       <ul className="space-y-2.5">
                         {tier.features.map((feat) => (
-                          <li key={feat} className="flex items-start gap-2.5 text-xs text-[#1C1917]">
-                            <Check className="w-4 h-4 text-[#4D7C0F] shrink-0 mt-0.5" />
+                          <li key={feat} className="flex items-start gap-2.5 text-xs text-[#171B3D]">
+                            <Check className="w-4 h-4 text-[#5366B5] shrink-0 mt-0.5" />
                             <span>{feat}</span>
                           </li>
                         ))}
@@ -285,13 +285,13 @@ export const Services: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="mt-8 pt-6 border-t border-[#EFE7DA]">
+                  <div className="mt-8 pt-6 border-t border-[#ECEFF9]">
                     <Link
                       to={`/contact?package=${tier.id}`}
                       className={`w-full py-3.5 px-4 rounded-xl font-heading font-semibold text-xs tracking-wider uppercase text-center block transition-all ${
                         tier.popular
-                          ? 'bg-gradient-to-r from-[#D95D39] to-[#B84322] hover:from-[#C2410C] hover:to-[#9A3412] text-white shadow-warm-glow'
-                          : 'bg-[#F3ECE1] hover:bg-[#E7DFD3] text-[#1C1917]'
+                          ? 'bg-gradient-to-r from-[#5366B5] to-[#171B3D] hover:opacity-95 text-white shadow-electric-glow'
+                          : 'bg-[#ECEFF9] hover:bg-[#5366B5] hover:text-white text-[#171B3D]'
                       }`}
                     >
                       {tier.ctaText}
@@ -306,42 +306,42 @@ export const Services: React.FC = () => {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -14 }}
-              transition={{ duration: 0.32, ease: WARM_EASE }}
+              transition={{ duration: 0.32, ease: BRAND_EASE }}
               className="grid grid-cols-1 md:grid-cols-2 gap-8"
             >
               {standaloneProjects.map((proj) => (
                 <TiltCard
                   key={proj.id}
-                  className="rounded-3xl bg-[#FFFDF9] border border-[#E7DFD3] hover:border-[#D97706] p-8 flex flex-col justify-between shadow-warm-sm group"
+                  className="rounded-3xl bg-white border border-[#DFE3F0] hover:border-[#5366B5] p-8 shadow-brand-sm group"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-xs font-mono text-[#D97706] font-semibold tracking-wider">
+                      <span className="text-xs font-mono text-[#5366B5] font-semibold tracking-wider">
                         {proj.tagline}
                       </span>
-                      <span className="px-2.5 py-1 rounded bg-[#F3ECE1] border border-[#E7DFD3] text-[11px] font-mono text-[#57534E] font-medium">
+                      <span className="px-2.5 py-1 rounded bg-[#ECEFF9] border border-[#D4DBF2] text-[11px] font-mono text-[#171B3D] font-medium">
                         {proj.timeline}
                       </span>
                     </div>
 
-                    <h3 className="font-heading font-bold text-2xl text-[#1C1917] group-hover:text-[#D95D39] transition-colors">
+                    <h3 className="font-heading font-bold text-2xl text-[#171B3D] group-hover:text-[#5366B5] transition-colors">
                       {proj.name}
                     </h3>
 
-                    <div className="text-xl font-heading font-bold text-[#1C1917] mt-3 pb-4 border-b border-[#EFE7DA]">
+                    <div className="text-xl font-heading font-bold text-[#171B3D] mt-3 pb-4 border-b border-[#ECEFF9]">
                       {proj.price}
                     </div>
 
-                    <p className="text-xs text-[#57534E] mt-4 leading-relaxed">{proj.description}</p>
+                    <p className="text-xs text-[#4E546C] mt-4 leading-relaxed">{proj.description}</p>
 
                     <div className="mt-6 space-y-2.5">
-                      <div className="text-[11px] font-mono text-[#78716C] uppercase tracking-wider font-bold">
+                      <div className="text-[11px] font-mono text-[#4E546C] uppercase tracking-wider font-bold">
                         Key Deliverables:
                       </div>
                       <ul className="space-y-2">
                         {proj.deliverables.map((item) => (
-                          <li key={item} className="flex items-start gap-2 text-xs text-[#1C1917]">
-                            <Check className="w-3.5 h-3.5 text-[#D95D39] shrink-0 mt-0.5" />
+                          <li key={item} className="flex items-start gap-2 text-xs text-[#171B3D]">
+                            <Check className="w-3.5 h-3.5 text-[#5366B5] shrink-0 mt-0.5" />
                             <span>{item}</span>
                           </li>
                         ))}
@@ -349,10 +349,10 @@ export const Services: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="mt-8 pt-6 border-t border-[#EFE7DA]">
+                  <div className="mt-8 pt-6 border-t border-[#ECEFF9]">
                     <Link
                       to={`/contact?package=${proj.id}`}
-                      className="w-full py-3.5 px-4 rounded-xl bg-[#F3ECE1] hover:bg-[#D95D39] hover:text-white text-[#1C1917] font-heading font-semibold text-xs tracking-wider uppercase text-center block transition-colors"
+                      className="w-full py-3.5 px-4 rounded-xl bg-[#ECEFF9] hover:bg-[#5366B5] hover:text-white text-[#171B3D] font-heading font-semibold text-xs tracking-wider uppercase text-center block transition-colors"
                     >
                       Inquire About This Project
                     </Link>
@@ -365,137 +365,137 @@ export const Services: React.FC = () => {
       </section>
 
       {/* Deep Dive Discipline Cards */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#E7DFD3]">
-        <WarmReveal>
+      <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#DFE3F0]">
+        <BrandReveal>
           <div className="text-center max-w-3xl mx-auto mb-14">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FCEEE9] border border-[#F5CBBF] text-[#B84322] text-xs font-mono font-semibold mb-3">
-              <Zap className="w-3.5 h-3.5 text-[#D95D39]" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ECEFF9] border border-[#D4DBF2] text-[#5366B5] text-xs font-mono font-semibold mb-3">
+              <Zap className="w-3.5 h-3.5 text-[#5366B5]" />
               <span>EXCELLENCE IN EVERY DISCIPLINE</span>
             </div>
-            <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#1C1917] tracking-tight">
+            <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#171B3D] tracking-tight">
               How Each Pillar Fuels Growth
             </h2>
           </div>
-        </WarmReveal>
+        </BrandReveal>
 
         <div className="space-y-10">
-          <WarmReveal>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#FFFDF9] p-8 sm:p-12 rounded-3xl border border-[#E7DFD3] shadow-warm-sm">
+          <BrandReveal>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white p-8 sm:p-12 rounded-3xl border border-[#DFE3F0] shadow-brand-sm">
               <div className="lg:col-span-7 space-y-4">
-                <div className="w-10 h-10 rounded-xl bg-[#FCEEE9] text-[#D95D39] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-[#ECEFF9] text-[#5366B5] flex items-center justify-center">
                   <Globe className="w-5 h-5" />
                 </div>
-                <h3 className="font-heading font-bold text-2xl text-[#1C1917]">
+                <h3 className="font-heading font-bold text-2xl text-[#171B3D]">
                   Websites Built for Conversion, Not Just Looks
                 </h3>
-                <p className="text-[#57534E] text-sm leading-relaxed">
+                <p className="text-[#4E546C] text-sm leading-relaxed">
                   Pretty websites that load slowly leak revenue. We engineer conversion-first web architecture with crisp typography, fast rendering, and effortless inquiry capture.
                 </p>
               </div>
-              <div className="lg:col-span-5 bg-[#FAF6F0] p-6 rounded-2xl border border-[#E7DFD3] space-y-4">
-                <div className="text-xs font-mono text-[#D95D39] font-bold">BENCHMARK PERFORMANCE</div>
+              <div className="lg:col-span-5 bg-[#171B3D] text-white p-6 rounded-2xl space-y-4">
+                <div className="text-xs font-mono text-[#9BA9EA] font-bold">BENCHMARK PERFORMANCE</div>
                 <div>
-                  <div className="flex justify-between text-xs text-[#1C1917] mb-1">
+                  <div className="flex justify-between text-xs mb-1">
                     <span>Core Web Vitals</span>
-                    <span className="text-[#4D7C0F] font-bold">98/100</span>
+                    <span className="text-emerald-400 font-bold">98/100</span>
                   </div>
-                  <div className="w-full bg-[#E7DFD3] h-2 rounded-full overflow-hidden">
+                  <div className="w-full bg-white/15 h-2 rounded-full overflow-hidden">
                     <motion.div
                       initial={{ scaleX: 0 }}
                       whileInView={{ scaleX: 0.98 }}
                       viewport={{ once: true }}
-                      transition={{ duration: 0.9, ease: WARM_EASE }}
+                      transition={{ duration: 0.9, ease: BRAND_EASE }}
                       style={{ transformOrigin: 'left' }}
-                      className="bg-[#4D7C0F] h-full w-full"
+                      className="bg-emerald-400 h-full w-full"
                     />
                   </div>
                 </div>
                 <div>
-                  <div className="flex justify-between text-xs text-[#1C1917] mb-1">
+                  <div className="flex justify-between text-xs mb-1">
                     <span>Mobile Responsiveness</span>
-                    <span className="text-[#D95D39] font-bold">100%</span>
+                    <span className="text-[#9BA9EA] font-bold">100%</span>
                   </div>
-                  <div className="w-full bg-[#E7DFD3] h-2 rounded-full overflow-hidden">
+                  <div className="w-full bg-white/15 h-2 rounded-full overflow-hidden">
                     <motion.div
                       initial={{ scaleX: 0 }}
                       whileInView={{ scaleX: 1 }}
                       viewport={{ once: true }}
-                      transition={{ duration: 0.9, delay: 0.12, ease: WARM_EASE }}
+                      transition={{ duration: 0.9, delay: 0.12, ease: BRAND_EASE }}
                       style={{ transformOrigin: 'left' }}
-                      className="bg-[#D95D39] h-full w-full"
+                      className="bg-[#5366B5] h-full w-full"
                     />
                   </div>
                 </div>
               </div>
             </div>
-          </WarmReveal>
+          </BrandReveal>
 
-          <WarmReveal delay={0.08}>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#FFFDF9] p-8 sm:p-12 rounded-3xl border border-[#E7DFD3] shadow-warm-sm">
+          <BrandReveal delay={0.08}>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white p-8 sm:p-12 rounded-3xl border border-[#DFE3F0] shadow-brand-sm">
               <div className="lg:col-span-7 space-y-4">
-                <div className="w-10 h-10 rounded-xl bg-[#FEF3C7] text-[#D97706] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-[#ECEFF9] text-[#171B3D] flex items-center justify-center">
                   <Camera className="w-5 h-5" />
                 </div>
-                <h3 className="font-heading font-bold text-2xl text-[#1C1917]">
+                <h3 className="font-heading font-bold text-2xl text-[#171B3D]">
                   Cinema Production at Your Doorstep
                 </h3>
-                <p className="text-[#57534E] text-sm leading-relaxed">
-                  Stock templates do not build trust. We bring 4K cinema rigs, warm lighting, and wireless audio straight to your Delhi NCR space to capture real authority.
+                <p className="text-[#4E546C] text-sm leading-relaxed">
+                  Stock templates do not build trust. We bring 4K cinema rigs, studio lighting, and wireless audio straight to your Delhi NCR space to capture real authority.
                 </p>
               </div>
-              <div className="lg:col-span-5 bg-[#FAF6F0] p-6 rounded-2xl border border-[#E7DFD3] space-y-4">
-                <div className="text-xs font-mono text-[#D97706] font-bold">CONTENT RETENTION</div>
+              <div className="lg:col-span-5 bg-[#171B3D] text-white p-6 rounded-2xl space-y-4">
+                <div className="text-xs font-mono text-[#9BA9EA] font-bold">CONTENT RETENTION</div>
                 <div>
-                  <div className="flex justify-between text-xs text-[#1C1917] mb-1">
+                  <div className="flex justify-between text-xs mb-1">
                     <span>0–3s Hook Hold Rate</span>
-                    <span className="text-[#D97706] font-bold">78%</span>
+                    <span className="text-[#9BA9EA] font-bold">78%</span>
                   </div>
-                  <div className="w-full bg-[#E7DFD3] h-2 rounded-full overflow-hidden">
+                  <div className="w-full bg-white/15 h-2 rounded-full overflow-hidden">
                     <motion.div
                       initial={{ scaleX: 0 }}
                       whileInView={{ scaleX: 0.78 }}
                       viewport={{ once: true }}
-                      transition={{ duration: 0.9, ease: WARM_EASE }}
+                      transition={{ duration: 0.9, ease: BRAND_EASE }}
                       style={{ transformOrigin: 'left' }}
-                      className="bg-[#D97706] h-full w-full"
+                      className="bg-[#5366B5] h-full w-full"
                     />
                   </div>
                 </div>
                 <div>
-                  <div className="flex justify-between text-xs text-[#1C1917] mb-1">
+                  <div className="flex justify-between text-xs mb-1">
                     <span>Full Watch Completion</span>
-                    <span className="text-[#B84322] font-bold">54%</span>
+                    <span className="text-white font-bold">54%</span>
                   </div>
-                  <div className="w-full bg-[#E7DFD3] h-2 rounded-full overflow-hidden">
+                  <div className="w-full bg-white/15 h-2 rounded-full overflow-hidden">
                     <motion.div
                       initial={{ scaleX: 0 }}
                       whileInView={{ scaleX: 0.54 }}
                       viewport={{ once: true }}
-                      transition={{ duration: 0.9, delay: 0.12, ease: WARM_EASE }}
+                      transition={{ duration: 0.9, delay: 0.12, ease: BRAND_EASE }}
                       style={{ transformOrigin: 'left' }}
-                      className="bg-[#B84322] h-full w-full"
+                      className="bg-[#7485CE] h-full w-full"
                     />
                   </div>
                 </div>
               </div>
             </div>
-          </WarmReveal>
+          </BrandReveal>
         </div>
       </section>
 
       {/* Animated FAQ Accordion */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
-        <WarmReveal>
+        <BrandReveal>
           <div className="text-center mb-12">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F3ECE1] border border-[#E7DFD3] text-[#57534E] text-xs font-mono font-semibold mb-3">
-              <HelpCircle className="w-3.5 h-3.5 text-[#D95D39]" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#DFE3F0] text-[#4E546C] text-xs font-mono font-semibold mb-3">
+              <HelpCircle className="w-3.5 h-3.5 text-[#5366B5]" />
               <span>FREQUENTLY ASKED QUESTIONS</span>
             </div>
-            <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#1C1917] tracking-tight">
+            <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#171B3D] tracking-tight">
               Clear Answers Before We Start
             </h2>
           </div>
-        </WarmReveal>
+        </BrandReveal>
 
         <div className="space-y-3">
           {faqs.map((faq, idx) => {
@@ -503,7 +503,7 @@ export const Services: React.FC = () => {
             return (
               <div
                 key={faq.question}
-                className="rounded-2xl bg-[#FFFDF9] border border-[#E7DFD3] shadow-xs overflow-hidden"
+                className="rounded-2xl bg-white border border-[#DFE3F0] shadow-xs overflow-hidden"
               >
                 <button
                   type="button"
@@ -511,7 +511,7 @@ export const Services: React.FC = () => {
                   aria-expanded={isOpen}
                   className="w-full p-6 text-left flex items-center justify-between gap-4"
                 >
-                  <span className="font-heading font-bold text-sm sm:text-base text-[#1C1917]">
+                  <span className="font-heading font-bold text-sm sm:text-base text-[#171B3D]">
                     {faq.question}
                   </span>
                   <motion.span
@@ -519,7 +519,7 @@ export const Services: React.FC = () => {
                     transition={{ duration: 0.22 }}
                     className="shrink-0"
                   >
-                    <ChevronDown className="w-5 h-5 text-[#D95D39]" />
+                    <ChevronDown className="w-5 h-5 text-[#5366B5]" />
                   </motion.span>
                 </button>
 
@@ -529,10 +529,10 @@ export const Services: React.FC = () => {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.25, ease: WARM_EASE }}
+                      transition={{ duration: 0.25, ease: BRAND_EASE }}
                       className="overflow-hidden"
                     >
-                      <div className="px-6 pb-6 text-xs sm:text-sm text-[#57534E] leading-relaxed border-t border-[#EFE7DA] pt-4">
+                      <div className="px-6 pb-6 text-xs sm:text-sm text-[#4E546C] leading-relaxed border-t border-[#ECEFF9] pt-4">
                         {faq.answer}
                       </div>
                     </motion.div>
